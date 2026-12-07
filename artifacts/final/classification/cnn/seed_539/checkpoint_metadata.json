@@ -1,0 +1,24 @@
+{
+  "checkpoint": "models/final/cnn/seed_539/best_checkpoint.pt",
+  "checkpoint_sha256": "6d9b7da45f37cd1d4496f8c610f2614c35becf7deb9527d98a75094bc6c8a155",
+  "state_dict_sha256": "b0c0e398e44347401ed7c4fad7bbbd92530108ca388cdf1495ca28551fd099ac",
+  "vocabulary": "models/final/vocab.json",
+  "vocabulary_sha256": "0888c64020e6b9ddbc07e34600fa94800081a92c05757904e54efb405802649f",
+  "model_type": "cnn",
+  "seed": 539,
+  "model_parameter_count": 213377,
+  "best_epoch": 10,
+  "validation_loss": 0.09018565849124308,
+  "fixed_threshold": 0.5,
+  "validation_selected_threshold": 0.55,
+  "loader": "src.final_models.load_final_checkpoint(path) -> (eval_model, vocabulary, metadata)",
+  "optimizer_state_stored": false,
+  "model_config": {
+    "embedding_dim": 64,
+    "hidden_dim": 32,
+    "conv_channels": 64,
+    "kernel_size": 3,
+    "dropout": 0.2,
+    "head": "Linear(64,32), ReLU, Dropout(0.2), Linear(32,1)"
+  }
+}

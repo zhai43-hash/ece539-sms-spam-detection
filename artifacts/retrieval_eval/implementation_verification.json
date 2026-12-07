@@ -1,0 +1,95 @@
+{
+  "verified_at_utc": "2026-12-07T04:11:10.675192+00:00",
+  "checks": {
+    "no_positive_query_did_not_initialize_encoder": true,
+    "changed_acquisition_timestamp_with_identical_verified_assets_loads_and_queries_existing_index": true,
+    "model_files_not_modified": true,
+    "positive_candidates_at_most_twenty": true,
+    "returned_references_have_positive_lexical_score": true
+  },
+  "proof_scope": "Acquisition timestamp changed in memory while actual file hashes were reverified; no second network download or artifact mutation. Weight/revision mutations are rejected by identity unit test.",
+  "index_provenance": {
+    "index_manifest_sha256": "b86e17c1346c3fd9ac5ac744abfb89f28ed08f219734c68da841e117c0c0357a",
+    "reference_partition": "train",
+    "encoder_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "no_match_result": {
+    "status": "no_match",
+    "normalized_query": "qzxvzzq",
+    "candidate_count": 0,
+    "lexical_top3": [],
+    "reranked_top3": [],
+    "provenance": {
+      "index_manifest_sha256": "b86e17c1346c3fd9ac5ac744abfb89f28ed08f219734c68da841e117c0c0357a",
+      "reference_partition": "train",
+      "encoder_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "reason": "No training message has positive TF-IDF cosine similarity. Neural reranking skipped.",
+    "latency": {
+      "total_seconds": 0.0012371998745948076,
+      "encoder_load_seconds": 0.0,
+      "scope": "lexical lookup + query encoding + rerank; index load excluded"
+    }
+  },
+  "real_query_result": {
+    "status": "ok",
+    "normalized_query": "congratulations! thanks to a good friend u have won the £2,000 xmas prize. 2 claim is easy, just call 08718726978 now! only 10p per minute. bt-national-rate",
+    "candidate_count": 20,
+    "lexical_top3": [
+      {
+        "row_id": "55d574164bc97c89e8bf6671f8d2eb6cc6d3a5f02a6fc21be42e9c4fe78c80bf",
+        "label": "spam",
+        "text": "congratulations! thanks to a good friend u have won the £2,000 xmas prize. 2 claim is easy, just call 08718726971 now! only 10p per minute. bt-national-rate.",
+        "lexical_score": 0.9809896435312805
+      },
+      {
+        "row_id": "09d62e6a5b37b906a5f004c75142b9aaa9f15b14a4016dedca458632ca6f4e74",
+        "label": "spam",
+        "text": "this is the 2nd time we have tried to contact u. u have won the £400 prize. 2 claim is easy, just call 087104711148 now! only 10p per minute. bt-national-rate",
+        "lexical_score": 0.6370386761974934
+      },
+      {
+        "row_id": "7f64c0dfbb1ae64b3fec06be395833c360d3b9eb7ba91d35bab8034a1bf078e3",
+        "label": "spam",
+        "text": "this is the 2nd time we have tried 2 contact u. u have won the 750 pound prize. 2 claim is easy, call 08718726970 now! only 10p per min. bt-national-rate",
+        "lexical_score": 0.4670050251769151
+      }
+    ],
+    "reranked_top3": [
+      {
+        "row_id": "55d574164bc97c89e8bf6671f8d2eb6cc6d3a5f02a6fc21be42e9c4fe78c80bf",
+        "label": "spam",
+        "text": "congratulations! thanks to a good friend u have won the £2,000 xmas prize. 2 claim is easy, just call 08718726971 now! only 10p per minute. bt-national-rate.",
+        "lexical_score": 0.9809896435312805,
+        "semantic_score": 0.997620165348053
+      },
+      {
+        "row_id": "09d62e6a5b37b906a5f004c75142b9aaa9f15b14a4016dedca458632ca6f4e74",
+        "label": "spam",
+        "text": "this is the 2nd time we have tried to contact u. u have won the £400 prize. 2 claim is easy, just call 087104711148 now! only 10p per minute. bt-national-rate",
+        "lexical_score": 0.6370386761974934,
+        "semantic_score": 0.8658547401428223
+      },
+      {
+        "row_id": "a374cfa0fc45f47759dfdba8f89e28c8161c9d42e6f9ad0d56d05e5af74ca335",
+        "label": "spam",
+        "text": "this is the 2nd time we have tried 2 contact u. u have won the 750 pound prize. 2 claim is easy, call 08712101358 now! only 10p per min. bt-national-rate",
+        "lexical_score": 0.46700502517691506,
+        "semantic_score": 0.8029488325119019
+      }
+    ],
+    "provenance": {
+      "index_manifest_sha256": "b86e17c1346c3fd9ac5ac744abfb89f28ed08f219734c68da841e117c0c0357a",
+      "reference_partition": "train",
+      "encoder_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "latency": {
+      "total_seconds": 8.505999499931931,
+      "encoder_load_seconds": 8.484678799984977,
+      "scope": "lexical lookup + query encoding + rerank; index load excluded"
+    }
+  }
+}

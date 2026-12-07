@@ -1,0 +1,156 @@
+{
+  "status": "completed",
+  "model_type": "mean",
+  "seed": 539,
+  "started_at_utc": "2026-12-07T03:42:40.667462+00:00",
+  "finished_at_utc": "2026-12-07T03:42:43.089968+00:00",
+  "elapsed_seconds": 2.4192576000932604,
+  "partitions_read": [
+    "train",
+    "validation"
+  ],
+  "test_evaluated": false,
+  "epochs_completed": 14,
+  "best_epoch": 11,
+  "early_stopped": true,
+  "best_validation_loss": 0.0908433550954327,
+  "model_parameter_count": 201025,
+  "trainable_parameter_count": 201025,
+  "vocabulary_size_including_special_tokens": 3108,
+  "paired_initialization": {
+    "seed": 539,
+    "embedding_sha256": "947ae6568d17465c063866e8546e32c2d40fcda11a75ae8c769eb62eda08c2ea",
+    "head_sha256": "825875f402faf1bbff4ea515947f0b9be907c15d543fe80d96aab4ead4350d00",
+    "cnn_convolution_sha256": "d32b1123db38926053aadcc90d489fe4b0bd232b7c060327f887d0d1a0da913d",
+    "paired_embedding_identical": true,
+    "paired_head_identical": true
+  },
+  "input_sha256": {
+    "train": "80c8775620ce07c84ea2f6280b471990ccf1780af0007603d0b6d39e7641951e",
+    "validation": "b0dbe64205742b2e3f189444264d59285acfda72356c8fe2712ac94e0d7311e8"
+  },
+  "data_statistics": {
+    "train": {
+      "rows": 3612,
+      "empty_after_tokenization": 1,
+      "rows_truncated": 1,
+      "retained_tokens": 57705,
+      "unknown_tokens": 4046,
+      "unknown_fraction": 0.07011524131357769,
+      "ham_rows": 3162,
+      "spam_rows": 450
+    },
+    "validation": {
+      "rows": 774,
+      "empty_after_tokenization": 1,
+      "rows_truncated": 0,
+      "retained_tokens": 12139,
+      "unknown_tokens": 1299,
+      "unknown_fraction": 0.10701046214679957,
+      "ham_rows": 678,
+      "spam_rows": 96
+    }
+  },
+  "checkpoint": "models/final/mean/seed_539/best_checkpoint.pt",
+  "checkpoint_sha256": "d28e04ab941d59a8844445ffd15626c98f4eba0cd6a9b3c1b2ecf6d5a8b11a34",
+  "state_dict_sha256": "58b18fcba6a86aa48e77444334890e46e3a3a11a215ba6ebdce95320196fc14c",
+  "interpretation": "Validation selected checkpoint and threshold; selected-threshold dev metrics are tuning-optimistic. Encoder comparison changes convolution AND pooling.",
+  "train_loss": 0.020331822614188606,
+  "train_fixed_threshold": {
+    "threshold": 0.5,
+    "accuracy": 0.9947397563676633,
+    "spam_precision": 0.9864559819413092,
+    "spam_recall": 0.9711111111111111,
+    "spam_f1": 0.9787234042553191,
+    "roc_auc": 0.9991366223908918,
+    "average_precision": 0.9955593457004066,
+    "confusion_matrix": [
+      [
+        3156,
+        6
+      ],
+      [
+        13,
+        437
+      ]
+    ],
+    "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+    "tn": 3156,
+    "fp": 6,
+    "fn": 13,
+    "tp": 437
+  },
+  "train_selected_threshold": {
+    "threshold": 0.5,
+    "accuracy": 0.9947397563676633,
+    "spam_precision": 0.9864559819413092,
+    "spam_recall": 0.9711111111111111,
+    "spam_f1": 0.9787234042553191,
+    "roc_auc": 0.9991366223908918,
+    "average_precision": 0.9955593457004066,
+    "confusion_matrix": [
+      [
+        3156,
+        6
+      ],
+      [
+        13,
+        437
+      ]
+    ],
+    "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+    "tn": 3156,
+    "fp": 6,
+    "fn": 13,
+    "tp": 437
+  },
+  "validation_loss": 0.0908433550954327,
+  "validation_fixed_threshold": {
+    "threshold": 0.5,
+    "accuracy": 0.9741602067183462,
+    "spam_precision": 0.9042553191489362,
+    "spam_recall": 0.8854166666666666,
+    "spam_f1": 0.8947368421052632,
+    "roc_auc": 0.9864952064896755,
+    "average_precision": 0.9446440793074913,
+    "confusion_matrix": [
+      [
+        669,
+        9
+      ],
+      [
+        11,
+        85
+      ]
+    ],
+    "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+    "tn": 669,
+    "fp": 9,
+    "fn": 11,
+    "tp": 85
+  },
+  "validation_selected_threshold": {
+    "threshold": 0.5,
+    "accuracy": 0.9741602067183462,
+    "spam_precision": 0.9042553191489362,
+    "spam_recall": 0.8854166666666666,
+    "spam_f1": 0.8947368421052632,
+    "roc_auc": 0.9864952064896755,
+    "average_precision": 0.9446440793074913,
+    "confusion_matrix": [
+      [
+        669,
+        9
+      ],
+      [
+        11,
+        85
+      ]
+    ],
+    "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+    "tn": 669,
+    "fp": 9,
+    "fn": 11,
+    "tp": 85
+  }
+}

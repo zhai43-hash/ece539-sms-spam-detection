@@ -4,11 +4,14 @@
 *.md text eol=lf
 *.json text eol=lf
 *.csv -text
-*.zip -text
-*.png -text
-*.pdf -text
-*.pt -text
-*.joblib -text
+*.zip binary
+*.png binary
+*.pdf binary
+*.pptx binary
+*.pt binary
+*.joblib binary
+*.npy binary
+*.npz binary
 data/** -text
 artifacts/** -text
 models/** -text

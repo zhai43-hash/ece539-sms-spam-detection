@@ -1,0 +1,103 @@
+{
+  "format": "g22_final_frozen_selection_v1",
+  "status": "frozen_before_test",
+  "frozen_at_utc": "2026-12-07T03:43:06.302167+00:00",
+  "test_evaluated_at_freeze": false,
+  "protocol": "artifacts/final/classification/protocol.json",
+  "protocol_sha256": "0f48ef8a18142408d0cf8559b9e1dd8df1131aba3292771548dd13848788c545",
+  "source_sha256": {
+    "src/final_models.py": "bb81d155124e02bbc5130964b721aa309246548206a9f4ff46cb3fcd4cafd61f",
+    "src/train_final.py": "e16f5e37926b25e99165bf9a9306ca4b605f93a17f50699e456421ae0bde4abb"
+  },
+  "audit_sha256": "9258f9b7bdea9898f54f3be07caaef11a54468e4d59692159ed96feb181d7497",
+  "vocabulary": "models/final/vocab.json",
+  "vocabulary_sha256": "0888c64020e6b9ddbc07e34600fa94800081a92c05757904e54efb405802649f",
+  "candidates": [
+    {
+      "model_type": "mean",
+      "seed": 539,
+      "checkpoint": "models/final/mean/seed_539/best_checkpoint.pt",
+      "checkpoint_sha256": "d28e04ab941d59a8844445ffd15626c98f4eba0cd6a9b3c1b2ecf6d5a8b11a34",
+      "fixed_threshold": 0.5,
+      "selected_threshold": 0.5,
+      "validation_selected_f1": 0.8947368421052632,
+      "validation_selected_precision": 0.9042553191489362,
+      "validation_fixed_f1": 0.8947368421052632,
+      "validation_loss": 0.0908433550954327,
+      "run_artifacts": "artifacts/final/classification/mean/seed_539"
+    },
+    {
+      "model_type": "cnn",
+      "seed": 539,
+      "checkpoint": "models/final/cnn/seed_539/best_checkpoint.pt",
+      "checkpoint_sha256": "6d9b7da45f37cd1d4496f8c610f2614c35becf7deb9527d98a75094bc6c8a155",
+      "fixed_threshold": 0.5,
+      "selected_threshold": 0.55,
+      "validation_selected_f1": 0.9120879120879121,
+      "validation_selected_precision": 0.9651162790697675,
+      "validation_fixed_f1": 0.8924731182795699,
+      "validation_loss": 0.09018565849124308,
+      "run_artifacts": "artifacts/final/classification/cnn/seed_539"
+    },
+    {
+      "model_type": "mean",
+      "seed": 540,
+      "checkpoint": "models/final/mean/seed_540/best_checkpoint.pt",
+      "checkpoint_sha256": "1f7ff25820a93a6a1d67ef7fcf00c78bacd36559a0498c43d4e8da807e034be3",
+      "fixed_threshold": 0.5,
+      "selected_threshold": 0.55,
+      "validation_selected_f1": 0.8829787234042553,
+      "validation_selected_precision": 0.9021739130434783,
+      "validation_fixed_f1": 0.8601036269430051,
+      "validation_loss": 0.10034383225040534,
+      "run_artifacts": "artifacts/final/classification/mean/seed_540"
+    },
+    {
+      "model_type": "cnn",
+      "seed": 540,
+      "checkpoint": "models/final/cnn/seed_540/best_checkpoint.pt",
+      "checkpoint_sha256": "e71a398ad103f4cb5884c0ea7e005aa515dfa55cb8f706fd8bb427d23283ab6e",
+      "fixed_threshold": 0.5,
+      "selected_threshold": 0.65,
+      "validation_selected_f1": 0.8764044943820225,
+      "validation_selected_precision": 0.9512195121951219,
+      "validation_fixed_f1": 0.8617021276595744,
+      "validation_loss": 0.10324250852799847,
+      "run_artifacts": "artifacts/final/classification/cnn/seed_540"
+    },
+    {
+      "model_type": "mean",
+      "seed": 541,
+      "checkpoint": "models/final/mean/seed_541/best_checkpoint.pt",
+      "checkpoint_sha256": "c78a54ceb0334844718ff866aa3f88e497f73f3ad3dddaf9fb9394d829dd2b5b",
+      "fixed_threshold": 0.5,
+      "selected_threshold": 0.6,
+      "validation_selected_f1": 0.8839779005524862,
+      "validation_selected_precision": 0.9411764705882353,
+      "validation_fixed_f1": 0.8791208791208791,
+      "validation_loss": 0.0988375358187259,
+      "run_artifacts": "artifacts/final/classification/mean/seed_541"
+    },
+    {
+      "model_type": "cnn",
+      "seed": 541,
+      "checkpoint": "models/final/cnn/seed_541/best_checkpoint.pt",
+      "checkpoint_sha256": "35f460183e9402d23847b9ab0cb9702f9a1a8116fa474c44f45ff09f123afb4e",
+      "fixed_threshold": 0.5,
+      "selected_threshold": 0.45,
+      "validation_selected_f1": 0.8791208791208791,
+      "validation_selected_precision": 0.9302325581395349,
+      "validation_fixed_f1": 0.8587570621468926,
+      "validation_loss": 0.10697794659424198,
+      "run_artifacts": "artifacts/final/classification/cnn/seed_541"
+    }
+  ],
+  "selected_for_demo": {
+    "model_type": "cnn",
+    "seed": 539,
+    "checkpoint": "models/final/cnn/seed_539/best_checkpoint.pt",
+    "threshold": 0.55
+  },
+  "test_evaluation_scope": "Evaluate every frozen candidate once at fixed0.5 and its frozen dev threshold; no test-based selection.",
+  "selection_rule": "maximum validation spam F1 at frozen dev threshold; ties precision, lower dev BCE, model name, seed"
+}

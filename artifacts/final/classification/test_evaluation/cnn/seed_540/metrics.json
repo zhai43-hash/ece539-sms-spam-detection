@@ -1,0 +1,57 @@
+{
+  "model_type": "cnn",
+  "seed": 540,
+  "test_loss": 0.05746246124455105,
+  "test_rows": 773,
+  "test_sha256": "79373dcf11d898b649081c77e22af405638c012109a5866320aff89f8cbe1959",
+  "checkpoint_sha256": "e71a398ad103f4cb5884c0ea7e005aa515dfa55cb8f706fd8bb427d23283ab6e",
+  "model_parameter_count": 213377,
+  "test_fixed_threshold": {
+    "threshold": 0.5,
+    "accuracy": 0.9857697283311773,
+    "spam_precision": 0.967032967032967,
+    "spam_recall": 0.9166666666666666,
+    "spam_f1": 0.9411764705882353,
+    "roc_auc": 0.988290866568193,
+    "average_precision": 0.9723621072858936,
+    "confusion_matrix": [
+      [
+        674,
+        3
+      ],
+      [
+        8,
+        88
+      ]
+    ],
+    "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+    "tn": 674,
+    "fp": 3,
+    "fn": 8,
+    "tp": 88
+  },
+  "test_selected_threshold": {
+    "threshold": 0.65,
+    "accuracy": 0.9857697283311773,
+    "spam_precision": 0.9775280898876404,
+    "spam_recall": 0.90625,
+    "spam_f1": 0.9405405405405406,
+    "roc_auc": 0.988290866568193,
+    "average_precision": 0.9723621072858936,
+    "confusion_matrix": [
+      [
+        675,
+        2
+      ],
+      [
+        9,
+        87
+      ]
+    ],
+    "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+    "tn": 675,
+    "fp": 2,
+    "fn": 9,
+    "tp": 87
+  }
+}

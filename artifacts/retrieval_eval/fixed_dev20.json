@@ -1,0 +1,109 @@
+{
+  "selection_rule": "Five smallest row hashes from each of four disjoint pilot-error strata, fixed before retrieval comparison.",
+  "prediction_protocol": "Archived pilot CNN and baseline, both at threshold 0.5; no retrieval results used to select queries.",
+  "cnn_predictions_sha256": "01794a95680fae24a80bbeb80e235c31bf17899e53a7f519a16b12762fd50107",
+  "baseline_predictions_sha256": "abec1710e8f82cfc05f8f26147f471089d16faadd978f073772609b843515a8b",
+  "validation_csv_sha256": "b0dbe64205742b2e3f189444264d59285acfda72356c8fe2712ac94e0d7311e8",
+  "queries": [
+    {
+      "row_id": "0fdb2b01651543dbc46c668079d0a0341a7c7914060aa81ada01327ff75641c6",
+      "stratum": "cnn_false_negative_spam",
+      "true_label": "spam"
+    },
+    {
+      "row_id": "1e23ba29343458dd298b620383e4378d93d91c3eac4a673ac398eebc85738f43",
+      "stratum": "cnn_false_negative_spam",
+      "true_label": "spam"
+    },
+    {
+      "row_id": "202e491deb51d51e0383e9f20423a020901f39beb6339a85e5038c157e9d88c5",
+      "stratum": "cnn_false_negative_spam",
+      "true_label": "spam"
+    },
+    {
+      "row_id": "349715637bbe382a135fc847999522c00d4faf8ae0f666d0d7f76fd70b8686db",
+      "stratum": "cnn_false_negative_spam",
+      "true_label": "spam"
+    },
+    {
+      "row_id": "43734c8b3fb97ee04229c40ad59f8ad802eb27ee7b70d772c51a6e760b8c738d",
+      "stratum": "cnn_false_negative_spam",
+      "true_label": "spam"
+    },
+    {
+      "row_id": "00b0189d27c9e10989c80ab256eaeba2398af52647987aa249159398f4c0b652",
+      "stratum": "cnn_correct_spam",
+      "true_label": "spam"
+    },
+    {
+      "row_id": "0227c4f96d80f7ecacfea9dbfb58ee2ef9de431b1a85f82e57e4f11b5131dd1f",
+      "stratum": "cnn_correct_spam",
+      "true_label": "spam"
+    },
+    {
+      "row_id": "043de9073959b37b0a4bc57d1bc21b2ee1ea322f7b9187bea350bf7b0beca375",
+      "stratum": "cnn_correct_spam",
+      "true_label": "spam"
+    },
+    {
+      "row_id": "04db974c3c9d2fdd09c3c87a676d759abcc09beea637271533e6cb35a1d8db19",
+      "stratum": "cnn_correct_spam",
+      "true_label": "spam"
+    },
+    {
+      "row_id": "05ab805616374a505f65fb235849d12a174db4a7c7f4850e936b757183158581",
+      "stratum": "cnn_correct_spam",
+      "true_label": "spam"
+    },
+    {
+      "row_id": "2dc539a6d8c51e3a9452f3a0a08e38061fc812f025105dce6600662844db2c88",
+      "stratum": "baseline_false_positive_ham",
+      "true_label": "ham"
+    },
+    {
+      "row_id": "3bd1edfc50a75bb044d41b4ef9ee49aae43797a93f14543f53c0d914e2c06041",
+      "stratum": "baseline_false_positive_ham",
+      "true_label": "ham"
+    },
+    {
+      "row_id": "50f266d2c4e394ad0e417819e84998eef000cd5c85726dbb77581048b504f75b",
+      "stratum": "baseline_false_positive_ham",
+      "true_label": "ham"
+    },
+    {
+      "row_id": "684c7a43ac0ba2c3074c47117b88e3c5edb72cdbecd9580864d32a2ecfb202a8",
+      "stratum": "baseline_false_positive_ham",
+      "true_label": "ham"
+    },
+    {
+      "row_id": "ac8493fdd6351fccb21e1ea7cd4d0506b2e4f7732397d4c1cf5389b555615959",
+      "stratum": "baseline_false_positive_ham",
+      "true_label": "ham"
+    },
+    {
+      "row_id": "00bcc0765a12e48368f437cd5d974f5d0429ac197a2c631254a7e372762f0aa0",
+      "stratum": "both_correct_ham",
+      "true_label": "ham"
+    },
+    {
+      "row_id": "00ee0e75407ba69e591a421023b26053111524a1b6dd7387a62e97389627794b",
+      "stratum": "both_correct_ham",
+      "true_label": "ham"
+    },
+    {
+      "row_id": "0139dd9e3c1c74f29e5b760456e6da40dbff4bd0f9814fd63239b529c2920803",
+      "stratum": "both_correct_ham",
+      "true_label": "ham"
+    },
+    {
+      "row_id": "026f13d6d0b0c2f2e55532ff2618ae354d65139fb6fb11e94ce1011f71030807",
+      "stratum": "both_correct_ham",
+      "true_label": "ham"
+    },
+    {
+      "row_id": "02a35267b74a6c2db83f8fb0866d511fd8688ca144f932f8b12714e9fc88e994",
+      "stratum": "both_correct_ham",
+      "true_label": "ham"
+    }
+  ]
+}

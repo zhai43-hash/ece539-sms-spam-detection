@@ -1,0 +1,17 @@
+{
+  "format": "g22_frozen_integrated_system_v1",
+  "frozen": true,
+  "frozen_at_utc": "2026-12-07T04:09:32.122749+00:00",
+  "classifier_selection_sha256": "8dce14541c62977868ab0daf931d84dd3aa6e88993b502fc3b6782b6625db4b7",
+  "retrieval_manifest_sha256": "b86e17c1346c3fd9ac5ac744abfb89f28ed08f219734c68da841e117c0c0357a",
+  "logistic_reference_sha256": "62bfd60bf72273e83a7cf7f351d2d3d73081c80a79355896b33f7ddc949ab189",
+  "demo_config_sha256": "6c6b7facba4e11057189136b47c07304cdb2e9134028cd5a29f6783d1fc48638",
+  "freeze_code_sha256": "05d15925f9951612f85923456e940eac5af0d671780fa373642fe7c81378dfe2",
+  "retrieval_dev_metrics_sha256": "a1653885ec6fc0dc6e92db9f3a2fffa97f9172e750531278248b663e1487e0ea",
+  "retrieval_source_sha256": {
+    "src/retrieval.py": "81c01171f5c78b2c16c0b3e19aab7382ed6d87637092bdad6f9bcd0f47fb6503",
+    "src/evaluate_retrieval.py": "267797477b3cf41c14568db37d87e214f3e9dd31aeee661667cdf1082922c7b8"
+  },
+  "test_policy": "Evaluate all frozen candidates and the reference once; do not retune or choose a model from test results.",
+  "retrieval_policy": "Training-only index; <=20 positive lexical candidates; frozen MiniLM; top3. Label agreement is diagnostic only."
+}

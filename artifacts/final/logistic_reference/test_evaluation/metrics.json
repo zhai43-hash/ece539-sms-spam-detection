@@ -1,0 +1,55 @@
+{
+  "completed_at_utc": "2026-12-07T04:09:46.159909+00:00",
+  "count": 773,
+  "test_csv_sha256": "79373dcf11d898b649081c77e22af405638c012109a5866320aff89f8cbe1959",
+  "test_fixed_threshold": {
+    "threshold": 0.5,
+    "accuracy": 0.981888745148771,
+    "spam_precision": 0.9183673469387755,
+    "spam_recall": 0.9375,
+    "spam_f1": 0.9278350515463918,
+    "roc_auc": 0.9961225997045791,
+    "average_precision": 0.980684467846267,
+    "confusion_matrix": [
+      [
+        669,
+        8
+      ],
+      [
+        6,
+        90
+      ]
+    ],
+    "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+    "tn": 669,
+    "fp": 8,
+    "fn": 6,
+    "tp": 90
+  },
+  "test_selected_threshold": {
+    "threshold": 0.6,
+    "accuracy": 0.9857697283311773,
+    "spam_precision": 0.956989247311828,
+    "spam_recall": 0.9270833333333334,
+    "spam_f1": 0.9417989417989417,
+    "roc_auc": 0.9961225997045791,
+    "average_precision": 0.980684467846267,
+    "confusion_matrix": [
+      [
+        673,
+        4
+      ],
+      [
+        7,
+        89
+      ]
+    ],
+    "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+    "tn": 673,
+    "fp": 4,
+    "fn": 7,
+    "tp": 89
+  },
+  "selection_source": "validation, frozen before test",
+  "system_sha256": "fd7ab34c7deec3ddcaee6bab01fb2840ccf7d76c42fc9a677c3ec1ac670fa8c9"
+}

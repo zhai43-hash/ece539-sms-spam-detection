@@ -1,0 +1,267 @@
+{
+  "classifier_config": {
+    "model": "cnn",
+    "seed": 539,
+    "checkpoint": "models/final/cnn/seed_539/best_checkpoint.pt",
+    "checkpoint_sha256": "6d9b7da45f37cd1d4496f8c610f2614c35becf7deb9527d98a75094bc6c8a155",
+    "threshold": 0.55,
+    "retrieval_index": "artifacts/retrieval",
+    "selection_rule": "maximum validation spam F1 at frozen dev threshold; ties precision, lower dev BCE, model name, seed"
+  },
+  "cases": [
+    {
+      "case": "correct_spam",
+      "partition": "validation",
+      "row_id": "00b0189d27c9e10989c80ab256eaeba2398af52647987aa249159398f4c0b652",
+      "true_label": "spam",
+      "selection": "Smallest row_id in the named frozen-classifier outcome stratum; development diagnostic, not an unbiased sample.",
+      "shapes": {
+        "token_ids": [
+          1,
+          128
+        ],
+        "embedding": [
+          1,
+          128,
+          64
+        ],
+        "encoder_features": [
+          1,
+          64,
+          128
+        ],
+        "pooled": [
+          1,
+          64
+        ],
+        "head_hidden": [
+          1,
+          32
+        ],
+        "logit": [
+          1,
+          1
+        ]
+      },
+      "first_8_token_ids": [
+        803,
+        15,
+        771,
+        387,
+        814,
+        13,
+        402,
+        666
+      ],
+      "padding_count": 105,
+      "result": {
+        "input": "private! your 2003 account statement for shows 800 un-redeemed s. i. m. points. call 08715203694 identifier code: 40533 expires 31/10/04",
+        "normalized_input": "private! your 2003 account statement for shows 800 un-redeemed s. i. m. points. call 08715203694 identifier code: 40533 expires 31/10/04",
+        "classification": {
+          "label": "spam",
+          "spam_probability": 0.999021053314209,
+          "threshold": 0.55,
+          "logit": 6.928060054779053,
+          "model": "cnn",
+          "seed": 539,
+          "token_count": 23,
+          "used_token_count": 23,
+          "truncated": false,
+          "unknown_token_count": 2
+        },
+        "retrieval": {
+          "status": "ok",
+          "normalized_query": "private! your 2003 account statement for shows 800 un-redeemed s. i. m. points. call 08715203694 identifier code: 40533 expires 31/10/04",
+          "candidate_count": 20,
+          "lexical_top3": [
+            {
+              "row_id": "62c52121d0f18c66c759cea56deea86227580bd90f0e38b02e8bb83e3774ca3d",
+              "label": "spam",
+              "text": "private! your 2003 account statement for 07973788240 shows 800 un-redeemed s. i. m. points. call 08715203649 identifier code: 40533 expires 31/10/04",
+              "lexical_score": 0.9334777469710996
+            },
+            {
+              "row_id": "a2147de9cbdd13621dcc1953db28d43b0fb85800200585ea6059b0900dda5acd",
+              "label": "spam",
+              "text": "private! your 2003 account statement for shows 800 un-redeemed s.i.m. points. call 08715203685 identifier code:4xx26 expires 13/10/04",
+              "lexical_score": 0.8412220377781023
+            },
+            {
+              "row_id": "fce2b1ef030f1ec1611cc6148fe655c75ecc229dd7e7d161c5597f641135c9c3",
+              "label": "spam",
+              "text": "private! your 2003 account statement for 07753741225 shows 800 un-redeemed s. i. m. points. call 08715203677 identifier code: 42478 expires 24/10/04",
+              "lexical_score": 0.8137881084205933
+            }
+          ],
+          "reranked_top3": [
+            {
+              "row_id": "62c52121d0f18c66c759cea56deea86227580bd90f0e38b02e8bb83e3774ca3d",
+              "label": "spam",
+              "text": "private! your 2003 account statement for 07973788240 shows 800 un-redeemed s. i. m. points. call 08715203649 identifier code: 40533 expires 31/10/04",
+              "lexical_score": 0.9334777469710996,
+              "semantic_score": 0.9903923273086548
+            },
+            {
+              "row_id": "bc86ebb3742944867d3da495d88271c0bdd1967c0a9fe5841ad71aeadb4dfdab",
+              "label": "spam",
+              "text": "private! your 2003 account statement for shows 800 un-redeemed s. i. m. points. call 08715203652 identifier code: 42810 expires 29/10/0",
+              "lexical_score": 0.7980014525858128,
+              "semantic_score": 0.9802300333976746
+            },
+            {
+              "row_id": "6d049e1221cce367c3feba9d70c7102a41ef0985b970a3ae8e2ab83499772498",
+              "label": "spam",
+              "text": "private! your 2003 account statement for shows 800 un-redeemed s. i. m. points. call 08718738002 identifier code: 48922 expires 21/11/04",
+              "lexical_score": 0.7783703942569103,
+              "semantic_score": 0.9800500869750977
+            }
+          ],
+          "provenance": {
+            "index_manifest_sha256": "b86e17c1346c3fd9ac5ac744abfb89f28ed08f219734c68da841e117c0c0357a",
+            "reference_partition": "train",
+            "encoder_model": "sentence-transformers/all-MiniLM-L6-v2",
+            "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+          },
+          "latency": {
+            "total_seconds": 0.019723600009456277,
+            "encoder_load_seconds": 0.0,
+            "scope": "lexical lookup + query encoding + rerank; index load excluded"
+          }
+        },
+        "timing_seconds": {
+          "classification": 0.0009466998744755983,
+          "total_warm_request": 0.02069039992056787,
+          "model_and_index_load": 6.337846299866214
+        },
+        "note": "Spam probability is a classifier score, not a calibrated guarantee. Similarity scores rank training examples; they are not probabilities or causal explanations."
+      }
+    },
+    {
+      "case": "classification_error",
+      "partition": "validation",
+      "row_id": "043de9073959b37b0a4bc57d1bc21b2ee1ea322f7b9187bea350bf7b0beca375",
+      "true_label": "spam",
+      "selection": "Smallest row_id in the named frozen-classifier outcome stratum; development diagnostic, not an unbiased sample.",
+      "shapes": {
+        "token_ids": [
+          1,
+          128
+        ],
+        "embedding": [
+          1,
+          128,
+          64
+        ],
+        "encoder_features": [
+          1,
+          64,
+          128
+        ],
+        "pooled": [
+          1,
+          64
+        ],
+        "head_hidden": [
+          1,
+          32
+        ],
+        "logit": [
+          1,
+          1
+        ]
+      },
+      "first_8_token_ids": [
+        2,
+        88,
+        26,
+        60,
+        7,
+        8,
+        7,
+        88
+      ],
+      "padding_count": 92,
+      "result": {
+        "input": "i don't know u and u don't know me. send chat to 86688 now and let's find each other! only 150p/msg rcvd. hg/suite342/2lands/row/w1j6hl ldn. 18 years or over.",
+        "normalized_input": "i don't know u and u don't know me. send chat to 86688 now and let's find each other! only 150p/msg rcvd. hg/suite342/2lands/row/w1j6hl ldn. 18 years or over.",
+        "classification": {
+          "label": "ham",
+          "spam_probability": 0.050590164959430695,
+          "threshold": 0.55,
+          "logit": -2.9320833683013916,
+          "model": "cnn",
+          "seed": 539,
+          "token_count": 36,
+          "used_token_count": 36,
+          "truncated": false,
+          "unknown_token_count": 0
+        },
+        "retrieval": {
+          "status": "ok",
+          "normalized_query": "i don't know u and u don't know me. send chat to 86688 now and let's find each other! only 150p/msg rcvd. hg/suite342/2lands/row/w1j6hl ldn. 18 years or over.",
+          "candidate_count": 20,
+          "lexical_top3": [
+            {
+              "row_id": "c5c0fd88fe597b38a3be5114e4fe525baba921da231de5971c2cb89039816ae5",
+              "label": "spam",
+              "text": "hi there, 2nights ur lucky night! uve been invited 2 xchat, the uks wildest chat! txt chat to 86688 now! 150p/msgrcvdhg/suite342/2lands/row/w1j6hl ldn 18yrs",
+              "lexical_score": 0.37300535289689
+            },
+            {
+              "row_id": "437a49e5e6954d0119d46967d3b7c66e0eab92d4fd79d7f7079039598e2e9dce",
+              "label": "spam",
+              "text": "dear u've been invited to xchat. this is our final attempt to contact u! txt chat to 86688 150p/msgrcvdhg/suite342/2lands/row/w1j6hl ldn 18 yrs",
+              "lexical_score": 0.35658886736616097
+            },
+            {
+              "row_id": "0b618e31278564e3825d755fa95b1ddc782f4516c365a4f489a8993c9cf83a4e",
+              "label": "spam",
+              "text": "ur cash-balance is currently 500 pounds - to maximize ur cash-in now send cash to 86688 only 150p/msg. cc: 08708800282 hg/suite342/2lands row/w1j6hl",
+              "lexical_score": 0.3456825681510312
+            }
+          ],
+          "reranked_top3": [
+            {
+              "row_id": "80d9c27024eeb07c46c8e32ec0325352adc3178a2165fa17db3be6dea3b395f3",
+              "label": "spam",
+              "text": "dear 0776xxxxxxx u've been invited to xchat. this is our final attempt to contact u! txt chat to 86688 150p/msgrcvdhg/suite342/2lands/row/w1j6hl ldn 18yrs",
+              "lexical_score": 0.3160092864855283,
+              "semantic_score": 0.5902586579322815
+            },
+            {
+              "row_id": "437a49e5e6954d0119d46967d3b7c66e0eab92d4fd79d7f7079039598e2e9dce",
+              "label": "spam",
+              "text": "dear u've been invited to xchat. this is our final attempt to contact u! txt chat to 86688 150p/msgrcvdhg/suite342/2lands/row/w1j6hl ldn 18 yrs",
+              "lexical_score": 0.35658886736616097,
+              "semantic_score": 0.5892341136932373
+            },
+            {
+              "row_id": "c5c0fd88fe597b38a3be5114e4fe525baba921da231de5971c2cb89039816ae5",
+              "label": "spam",
+              "text": "hi there, 2nights ur lucky night! uve been invited 2 xchat, the uks wildest chat! txt chat to 86688 now! 150p/msgrcvdhg/suite342/2lands/row/w1j6hl ldn 18yrs",
+              "lexical_score": 0.37300535289689,
+              "semantic_score": 0.5699340105056763
+            }
+          ],
+          "provenance": {
+            "index_manifest_sha256": "b86e17c1346c3fd9ac5ac744abfb89f28ed08f219734c68da841e117c0c0357a",
+            "reference_partition": "train",
+            "encoder_model": "sentence-transformers/all-MiniLM-L6-v2",
+            "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+          },
+          "latency": {
+            "total_seconds": 0.01416089991107583,
+            "encoder_load_seconds": 0.0,
+            "scope": "lexical lookup + query encoding + rerank; index load excluded"
+          }
+        },
+        "timing_seconds": {
+          "classification": 0.0002911998890340328,
+          "total_warm_request": 0.014469199813902378,
+          "model_and_index_load": 6.337846299866214
+        },
+        "note": "Spam probability is a classifier score, not a calibrated guarantee. Similarity scores rank training examples; they are not probabilities or causal explanations."
+      }
+    }
+  ]
+}

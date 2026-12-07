@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-07T03:43:39.082565+00:00",
+  "reference_partition": "train",
+  "reference_count": 3612,
+  "train_csv_sha256": "80c8775620ce07c84ea2f6280b471990ccf1780af0007603d0b6d39e7641951e",
+  "ordered_row_ids_sha256": "c793b143b9761356875beb30a9a12514c575af6e989ae8f5c99834035c1ddf65",
+  "normalization": "lowercase and collapse whitespace",
+  "tfidf": {
+    "fit_partition": "train",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 20000,
+    "sublinear_tf": true,
+    "norm": "l2",
+    "vocabulary_size": 20000
+  },
+  "candidate_rule": "all training labels; strictly positive TF-IDF cosine; top 20",
+  "candidate_limit": 20,
+  "top_k": 3,
+  "class_filter": false,
+  "tie_break": "lexical: score then row_id; rerank: semantic score, lexical score, row_id",
+  "no_match_behavior": "return no_match, empty references, skip neural encoder",
+  "encoder_directory": "../../models/retrieval_encoder",
+  "encoder_manifest_sha256": "bfaab16db57af0ed685a609bb9f107ed02f6dda73318e4ba49bc9f4c7db2024c",
+  "encoder": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_dimension": 384,
+    "max_length_wordpieces": 256,
+    "pooling": "attention-mask mean pooling, then L2 normalization",
+    "frozen": true,
+    "license": "Apache-2.0"
+  },
+  "embedding_cache": {
+    "shape": [
+      3612,
+      384
+    ],
+    "dtype": "float32",
+    "l2_normalized": true,
+    "build_seconds_excluding_encoder_load": 27.351869999896735
+  },
+  "environment": {
+    "python": "3.11.11",
+    "numpy": "2.1.3",
+    "scipy": "1.15.2",
+    "scikit_learn": "1.8.0",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.51.3"
+  },
+  "files_sha256": {
+    "references.json": "126d7ea18ace5e1e564e10de1c225bb124cc0b4c3e35187f440407602ad4aed4",
+    "tfidf.joblib": "206afffa0a00ca973d85087a2505cc943363a76ff8959827192435b3138d68ca",
+    "lexical_matrix.npz": "86912e720d7f2fa983a809dd54fd94c2eaaefc070983ebd0f9d706589505924f",
+    "embeddings.npy": "24d0225311790e8806eef5e0cb9af66b6d2362b202572f65219c7add3b12b4ac"
+  },
+  "encoder_content_sha256": "513df75b91a816aaafcea5ec52ff48cc0b16f48fd1f08db03e382ed5edc93f13"
+}

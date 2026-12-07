@@ -1,96 +1,126 @@
-# ECE 539 SMS spam prototype — progress phase
+# SMS Spam Detection with Similar Message Retrieval
 
-## Start here
+**ECE 539 · G22 · December 6, 2026**
 
-The complete pilot data, trained models, experiment results, and one-page progress report are stored in `pilot_artifacts.zip`. After cloning or downloading this repository, run these commands from the project directory with Python 3.11:
+This local prototype classifies an SMS as ham/spam and independently retrieves similar training messages. The completed implementation includes six trained neural checkpoints, a lexical reference model, a frozen MiniLM reranker, cached retrieval index, actual development/held-out results, a browser/CLI demo, and an executed notebook.
+
+## Run the saved system
+
+Use Python 3.11 from the repository root. Installation downloads packages; the model command downloads about 91 MB of public encoder weights. No API key is needed.
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-final.txt
 python restore_pilot.py
+python -m src.retrieval download-model --revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+python demo.py --serve
 ```
 
-Then open `progress_notebook.ipynb` in a Jupyter client. Keep `RUN_TRAINING = False` to inspect the saved results. The restore script checks SHA-256 hashes and recreates `artifacts/`, `data/`, `models/`, and `report/`; it does not train models or evaluate the reserved test set. It restores the archived snapshot and replaces files at those paths. The PDF is restored to `report/ECE539_G22_Progress_Report.pdf`.
+Open **http://127.0.0.1:8539**. The server binds to localhost, loads the classifier/encoder/index at startup, and does not save or log submitted message text. Stop with Ctrl+C. Alternatively:
 
-This repository contains the November 22 preliminary experiments for the ECE 539 G22 project progress report. A data pipeline, TF-IDF/logistic baseline and word-level CNN pilot are implemented. This is not a completed final system, full experimental comparison or final test evaluation. Team assignments remain to be confirmed. The checkpoint was developed with AI assistance.
+```bash
+python demo.py --text "Congratulations! You have won a prize. Call now to claim."
+python -m src.finalize_system verify
+python tests/test_integration.py --artifacts
+```
 
-## Official data and provenance
+`restore_pilot.py` verifies and restores the immutable November archive, including audited data and the logistic reference. It replaces archived pilot paths but does not touch the new `artifacts/final/`, `models/final/`, or retrieval directories. Final weights/index/results are versioned directly. Encoder downloads are checked by immutable revision and content hashes; a different acquisition timestamp does not invalidate identical assets.
 
-- Dataset: **SMS Spam Collection**, Almeida and Hidalgo (2011), UCI Machine Learning Repository. The repository donation date is 2012; the official dataset citation uses 2011.
-- Metadata: https://archive.ics.uci.edu/dataset/228/sms+spam+collection
-- DOI: https://doi.org/10.24432/C5CC84
-- Official download: https://archive.ics.uci.edu/static/public/228/sms%2Bspam%2Bcollection.zip
-- License shown by UCI: **CC BY 4.0**, https://creativecommons.org/licenses/by/4.0/ . Preserve source attribution when sharing derived work.
-- Downloaded for this prototype on 2026-11-22. ZIP SHA-256: `1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3`.
-- `artifacts/data_audit.json` records download URL, DOI, license, ZIP and individual extracted-file hashes, parsing rules, exclusions, split counts, overlap checks, and environment. `artifacts/split_manifest.json` records every split's stable row IDs and CSV SHA-256.
+Open [final_notebook.ipynb](final_notebook.ipynb) for actual saved summaries, curves, architecture, held-out metrics and retrieval diagnostics. Its cells do not train or open the held-out CSV. November work remains separately documented in [PILOT.md](PILOT.md), `progress_notebook.ipynb`, and `pilot_artifacts.zip`.
 
-The original file is tab-delimited, with one message per physical LF-delimited line. The parser splits only at the first tab; quotation marks inside a message are literal. It does not interpret the source as a quoted CSV. The actual audit found **5,574 valid rows**, matching the UCI catalog: 4,827 ham and 747 spam.
+To execute the notebook interactively, optionally install a Jupyter environment with `python -m pip install jupyterlab ipykernel`, then run `python -m jupyter lab`. These notebook-only packages are not required for the CLI or demo.
 
-## Cleaning and partitions
+## Actual held-out findings
 
-Text is lowercased and whitespace is collapsed. Messages with identical normalized text are grouped before splitting. A consistent-label group contributes one row; all rows of any conflicting-label group would be excluded. Empty or malformed records would also be excluded.
+All model/threshold choices and the integrated system were frozen before held-out evaluation. The test set contains **773 messages: 677 ham and 96 spam**. The primary comparison uses the same fixed threshold **0.5**.
 
-The audit removed **415 redundant rows in 290 consistent-label duplicate groups**, leaving **5,159 unique messages**: 4,517 ham and 642 spam. It found no empty, malformed, or conflicting-label records. No SMS message text is needed in report output.
+| Classifier | Test spam F1 at 0.5 | Runs | Trainable parameters |
+|---|---:|---:|---:|
+| Mean-pool + shared MLP | 0.8939 ± 0.0107 | 3 paired seeds | 201,025 |
+| Conv/max-pool + shared MLP | 0.9245 ± 0.0213 | 3 paired seeds | 213,377 |
+| TF-IDF + logistic reference | 0.9278 | 1 preserved fit | Separate lexical model |
+
+± is **sample SD across initialization seeds on one fixed split**, not a confidence interval or uncertainty across datasets. CNN exceeded the matched mean-pool model on each test seed; the logistic reference remained competitive. Development F1 at 0.5 was 0.8710 ± 0.0187 for CNN versus 0.8780 ± 0.0173 for mean pooling, so these results do not establish general superiority of CNNs.
+
+The demo uses **CNN seed 539, epoch 10, threshold 0.55**, selected only on development data. Its held-out precision/recall/F1 are **0.9570 / 0.9271 / 0.9418**, with TN=673, FP=4, FN=7, TP=89. The logistic reference at its separately frozen development threshold 0.60 has the same aggregate counts/F1; this does not imply identical per-message decisions. These tuned results are separate from the fixed-0.5 comparison.
+
+Authoritative evidence: [neural development summary](artifacts/final/classification/summary.json), [neural held-out summary](artifacts/final/classification/test_evaluation/summary.json), [logistic reference freeze](artifacts/final/logistic_reference/frozen_reference.json), [logistic held-out metrics](artifacts/final/logistic_reference/test_evaluation/metrics.json), [system freeze](artifacts/final/frozen_system.json), and [neural selection freeze](artifacts/final/classification/frozen_selection.json). Per-run directories contain checkpoints, predictions, configurations and learning curves.
+
+## Data and controls
+
+Dataset: **SMS Spam Collection**, Almeida and Hidalgo (2011), UCI Machine Learning Repository, [DOI 10.24432/C5CC84](https://doi.org/10.24432/C5CC84), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Official source](https://archive.ics.uci.edu/dataset/228/sms+spam+collection). The audited source contains 5,574 valid messages. Lowercasing, whitespace normalization and consistent-label exact deduplication remove 415 redundant rows, leaving **5,159 messages: 4,517 ham and 642 spam (12.44%)**.
 
 | Partition | Ham | Spam | Total |
 |---|---:|---:|---:|
 | Train | 3,162 | 450 | 3,612 |
-| Validation | 678 | 96 | 774 |
-| Reserved test | 677 | 96 | 773 |
+| Development/validation | 678 | 96 | 774 |
+| Test | 677 | 96 | 773 |
 
-The target ratio is 70%/15%/15%, stratified by label with seed **539**. Within each class, rows are initially SHA-256 sorted, shuffled with `random.Random("539:" + label)`, and allocated by the largest-remainder method. Ties use train, validation, then test order. Exact counts differ slightly from percentage targets due to rounding. No normalized text or row ID occurs in more than one partition.
+The preserved stratified 70/15/15 split uses seed 539. Exact normalized texts/row hashes do not cross partitions. Vocabulary, TF-IDF vocabulary/IDF and retrieval references use training data only. [Data audit](artifacts/data_audit.json) and [split manifest](artifacts/split_manifest.json) record provenance/checksums. Near-duplicate campaign templates may still cross partitions; exact deduplication is not campaign-level separation.
 
-CSV contract: `data/processed/{train,validation,test}.csv`, UTF-8, columns `row_id,label,text,source_line_ids,duplicate_count`. `row_id` is SHA-256 of normalized UTF-8 text; labels are `ham`/`spam`; `source_line_ids` is a JSON array of one-based original line numbers. The shared `src/data_interface.py` loads checksum-verified train/validation rows and maps ham=0, spam=1. It rejects test loading.
+## Connected stages
 
-**Test status: reserved, not evaluated.** Test access has been limited to creation, split bookkeeping, and file checksums. No test predictions, threshold selection, or numeric test performance metrics have been produced.
-
-## Initial baseline and actual validation results
-
-The baseline uses training-only word TF-IDF (unigrams/bigrams, at most 20,000 features, sublinear term frequency, L2 normalization) and logistic regression (`C=1`, balanced class weights, `liblinear`, seed 539). Its vocabulary and IDF are fitted only on training text. No hyperparameter search was performed.
-
-The operating threshold is selected only on validation data by maximizing spam F1. Candidates cover every distinct validation prediction pattern; ties prefer lower ham false-positive rate and then a higher threshold. Selected threshold: **0.518305307757728**. Spam predictions use probability greater than or equal to the threshold.
-
-| Validation metric | Fixed threshold 0.5 | Selected threshold |
-|---|---:|---:|
-| Spam precision | 91.75% | 94.68% |
-| Spam recall | 92.71% | 92.71% |
-| Spam F1 | 0.9223 | 0.9368 |
-| Accuracy | 98.06% | 98.45% |
-| Ham false-positive rate | 1.18% | 0.74% |
-
-At the selected threshold the confusion counts are TN=673, FP=5, FN=7, TP=89, on 774 validation messages (96 spam). `artifacts/baseline_metrics.json` is the authoritative machine-readable result; `artifacts/baseline_validation_predictions.csv` contains only row IDs, labels, and validation probabilities/predictions. `models/tfidf_logistic.joblib` contains the trained pipeline and threshold.
-
-These are **preliminary development results** from one split. The selected-threshold metrics use the same validation set that chose the threshold and therefore are optimistic estimates for development, not an unbiased test estimate. Historical SMS data may not represent current spam. No deployment or final generalization claim is supported yet.
-
-## Real word-level CNN pilot
-
-`train_cnn.py` trained one CPU model with seed 539 using only the same training and validation partitions. A training-only regex word vocabulary contains 3,108 IDs including padding and unknown tokens. Sequences are padded or truncated to 128 tokens. The model uses a trainable 64-dimensional embedding, 64 Conv1D filters of width 3, ReLU, max pooling over valid token-centered positions, dropout 0.3, and a linear output. Training uses unweighted BCEWithLogitsLoss and Adam (learning rate 0.001, batch size 64). Sigmoid converts logits to probabilities. This is a word-level CNN, not a character-level model.
-
-The single run completed 12 epochs; the checkpoint with minimum validation loss was epoch 11. At fixed threshold 0.5, spam precision is **100.00%**, recall **82.29%**, F1 **0.9029**, and accuracy **97.80%**. Confusion counts are TN=678, FP=0, FN=17, TP=79. Ham false-positive rate is zero on these 678 validation ham messages; this does not imply a zero population error rate.
-
-A separate validation-only threshold exploration chose 0.35 from a prespecified 0.05-step grid, with F1 **0.9071**. This tuned result is optimistic, and its search rule differs from the baseline's. Use fixed 0.5 for the initial comparison and standardize the threshold-selection protocol before the final tuned comparison. Even the fixed-0.5 CNN score uses a validation-selected checkpoint.
-
-Exact configurations, checks, metrics, predictions and learning curves are in `artifacts/cnn_pilot/`; weights and vocabulary are in `models/cnn_pilot/`. The pilot has 211,329 parameters. Padding, no-token input and test-access invariants passed. Three-seed experiments, dropout ablations and final held-out evaluation have **not** been done.
-
-## Notebook
-
-Open `progress_notebook.ipynb` from this project directory to inspect the audited data, real saved metrics, confusion matrices and learning curve. Its saved outputs come from reading the actual experiment artifacts; the notebook does not pretend to have retrained them. Set `RUN_TRAINING = True` only when you want to rerun and replace those artifacts. This explicitly passes `--overwrite` to the CNN script. The notebook itself performs no GitHub upload or course submission.
-
-## Reproduction
-
-Python 3.11.11 was used. Install `requirements.txt` for the complete project, or `requirements-baseline.txt` for only the baseline. CPU PyTorch 2.6.0+cpu was used; `torch==2.6.0` in the requirements accepts that local build. Launch the notebook with a Jupyter client using this environment.
-
-Run from this directory:
-
-```bash
-python -m pip install -r requirements.txt
-python src/prepare_data.py --download
-python src/train_baseline.py
-python src/verify_progress.py
-python train_cnn.py --overwrite
+```text
+SMS → lowercase + whitespace normalization
+ ├─ word IDs (128) → trainable embedding (64)
+ │    → CNN: Conv1D(64, width 3) + ReLU + masked max pool
+ │      OR baseline: masked mean pool
+ │    → shared Linear(64,32) + ReLU + Dropout(.2) + Linear(32,1)
+ │    → sigmoid → frozen development threshold → ham/spam
+ └─ training-fitted TF-IDF → at most 20 positive-cosine training candidates
+      → frozen MiniLM query/reference vectors (384) → cosine rerank → top 3
 ```
 
-The preparation command downloads only when the ZIP is absent, verifies the locked ZIP checksum, and recreates the deterministic split files. It refuses an unexpected checksum. Preparation never trains a model. The training command loads only train and validation CSVs. The verification command checks source/split hashes and ID overlap, confirms the test-access guard, confirms a training-only refit gives the saved TF-IDF vocabulary/IDF, and reproduces saved validation predictions and metrics. It writes `artifacts/verification.json`.
+Classifiers, including embeddings, train **from scratch**. Paired seeds **539, 540, 541** share exactly identical initial embedding/head tensors, batch-order seeds and training budgets. This compares two encoders (convolution plus max pooling versus mean pooling), not an isolated convolution ablation. CNN adds 12,352 parameters.
 
-Use your Python 3.11 interpreter. Paths are relative to the project directory. The CNN refuses to replace existing results unless `--overwrite` is explicitly provided. The archived run was repeated once after adding this guard option, solely to check reproducibility; no model settings were changed or selected from repeated runs.
+Training: regex word tokens; vocabulary cap 5,000 including PAD/UNK, minimum frequency 2 (actual size 3,108); length 128; Adam learning rate 0.001; unweighted BCEWithLogitsLoss; batch 32; maximum 20 epochs; patience 3; restore minimum-development-loss checkpoint. A predeclared 0.05–0.95 threshold grid maximizes development spam F1, then precision, then higher threshold. Demo selection uses development F1, precision, lower BCE, model name and seed. Every frozen candidate is evaluated on test; none is selected using test results.
 
-Next steps are to review validation errors, compare the word-level CNN across seeds and dropout settings under a documented protocol, freeze model/threshold choices, and perform one held-out evaluation per final run after development is complete. A user-facing demo and final report/slides remain unfinished. Proposed team assignments must be confirmed by the team.
+The reranker is **[sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)**, Apache-2.0, revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. Frozen evaluation-mode transformer outputs use attention-mask mean pooling and L2 normalization to produce 384-dimensional vectors, at most 256 WordPieces. All 3,612 training reference vectors are cached. There is no predicted-class filter. No positive lexical match returns explicit `no_match` and skips neural query encoding. Reranking cannot recover references excluded by lexical candidate selection.
+
+The UI distinguishes classifier probability from lexical/semantic similarity, reports unknown tokens and classifier truncation, and rejects empty/nonword input. Similar examples are references, not causal explanations. Classifier probabilities have not been calibrated.
+
+## Retrieval findings and qualitative checks
+
+On held-out queries, both methods return three references for **772/773 (99.87%)** queries. Among covered queries, mean same-label fraction changes from **96.89% (TF-IDF top 3) to 97.71% (MiniLM top 3)**. This is a **label-agreement diagnostic, not semantic relevance accuracy**. Ham agreement decreases slightly (98.67% → 98.42%); spam increases (84.38% → 92.71%). Coverage is identical because reranking cannot add candidates.
+
+The fixed 20-query development diagnostic uses stable row hashes and four archived-pilot outcome strata, selected before retrieval comparison. Both methods have 78.33% label agreement on this intentionally error-enriched subset. [Per-query outputs](artifacts/retrieval_eval/fixed_dev20_results.json) and [AI-assisted qualitative review](artifacts/retrieval_eval/fixed_dev20_qualitative_review.json) preserve IDs and textual evidence. These are not independent human relevance annotations. A failure case is benign “nokia phone is lovly..”: product similarity can retrieve misleading lottery/auction spam.
+
+[Development diagnostics](artifacts/retrieval_eval/metrics.json) and [held-out diagnostics](artifacts/final/retrieval_test/metrics.json) include class-specific results and timing. On 20 warm held-out queries, local CPU retrieval median was **8.71 ms**, p95 **12.59 ms**, excluding model/index loading and warmup. [Actual demo traces](artifacts/final/demo_traces.json) record one correct spam and one missed spam, tensor shapes, logits and references.
+
+## Reproduce training without replacing saved results
+
+The training/evaluation CLIs protect existing results from implicit overwrite. Use a **new empty destination** for a complete fresh run:
+
+```bash
+python reproduce_final.py --destination ../g22-reproduction --run
+```
+
+The helper uses the current Python environment, copies code and the immutable archive, restores audited splits, reuses verified encoder assets when present (otherwise downloads the exact revision), and executes training, retrieval development evaluation, freezing, and separate held-out evaluations. Omitting `--run` prepares files and an exact command plan without training. It never installs packages or mutates the source checkout. Qualitative review of a new run remains a separate explicitly attributed interpretation step.
+
+Commands executed in the fresh directory:
+
+```bash
+python -m src.train_final train --seeds 539 540 541
+python -m src.retrieval build
+python -m src.evaluate_retrieval
+python -m src.finalize_system freeze
+python -m src.train_final evaluate-test --selection artifacts/final/classification/frozen_selection.json
+python -m src.finalize_system evaluate-reference
+python -m src.evaluate_retrieval --partition test --freeze-manifest artifacts/final/frozen_system.json --output-dir artifacts/final/retrieval_test
+```
+
+Additional verification and actual execution traces:
+
+```bash
+python -m unittest discover -s tests
+python tests/test_integration.py --artifacts
+python -m src.finalize_system verify
+python -m src.demo_trace
+```
+
+Tests cover paired initialization, padding, vocabulary boundaries, test-access guards, cache identity, positive candidates, no-match behavior and reranking consistency. Explicit artifact tests load the real checkpoint/index/MiniLM, check reference identities/no held-out IDs, and exercise empty/short/truncated inputs. Ordinary discovery skips these artifact tests unless `--artifacts` is passed.
+
+## Scope and provenance
+
+This is a course prototype on historical English SMS and one fixed split. There is no modern deployment validation, campaign-disjoint evaluation, probability calibration, or independent retrieval-relevance benchmark. The December system differs from the November pilot's linear CNN head/settings; pilot results are historical records, not the controlled final comparison.
+
+Code implementation, experiment orchestration, documentation, qualitative review and presentation preparation used AI assistance. Metrics come from actual local executions; qualitative judgments are explicitly labeled. Team-member contribution claims have not been invented. The executable code and hashed artifacts document the implementation and evidence.

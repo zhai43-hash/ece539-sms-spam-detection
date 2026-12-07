@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "status": "completed AI-assisted qualitative review",
+  "reviewer": "Codex AI assistant; no human annotations supplied",
+  "reviewed_at_utc": "2026-12-07T04:10:09.096321+00:00",
+  "source_results_sha256": "26c3236fc35019b48836b13fb779084eb4690e9b6e27054d4d3f63f6d7975961",
+  "fixed_selection_sha256": "accf089cca2f24517bf34fe18cdb66cc69c74ce8129ac2b9cf9dc8eaae26958c",
+  "scope": "All 20 fixed validation queries, inspecting lexical top3 and reranked top3 text. No test queries inspected.",
+  "rubric": {
+    "useful": "Specific message purpose, action, or close paraphrase is supported by displayed reference text.",
+    "mixed": "Useful parallels coexist with weak or misleading examples.",
+    "misleading": "Surface/topic overlap introduces a materially different message purpose or context.",
+    "none": "No strong semantic analogue is apparent in the displayed references."
+  },
+  "limitations": [
+    "Exploratory AI-assisted judgments, not independent human relevance ground truth; no precision@3 or relevance-accuracy estimate is asserted.",
+    "Queries are intentionally balanced and error-enriched, not a representative sample.",
+    "References are examples, not a causal explanation of the independent classifier.",
+    "Near-duplicate campaign templates remain after exact-normalized-text deduplication, limiting generalization claims."
+  ],
+  "queries": [
+    {
+      "row_id": "0fdb2b01651543dbc46c668079d0a0341a7c7914060aa81ada01327ff75641c6",
+      "stratum": "cnn_false_negative_spam",
+      "query_text": "freemsg hi baby wow just got a new cam moby. wanna c a hot pic? or fancy a chat?im w8in 4utxt / rply chat to 82242 hlp 08712317606 msg150p 2rcv",
+      "true_label": "spam",
+      "assessment": "useful",
+      "lexical_assessment": "mixed",
+      "reranked_assessment": "useful",
+      "evidence": "Reranking replaces generic personal greetings with paid photo/chat invitations. The photo-phone invitation is a close functional match; all three reranked references concern text-based chat services. The lexical greeting and short arrival message share phrases but omit the commercial context.",
+      "useful_reference_ids": [
+        "82ac10a09722b91c79396788e6844fc9b1308f2bd606b7d621fa1ce435fb6995",
+        "8a34d7d0bcde994adcbfef25e6f1ced4b16fca3a8505f1079951065886616a45",
+        "3755553446087a625331e5e6fec00a9628f083f4be52371fe1c4ed0bd936e5a5",
+        "bf655619d3222e0a9074eea315be6c9a78e5019706af2e732bee94a6893f93b9"
+      ],
+      "misleading_reference_ids": [
+        "3c482c1a255c99e804dd05e57c8a57a1570210aad57e75873c5a1d33fd02b683",
+        "5bdda73bb5e04cf8afe1f2cba544abed34d7fa255ff9dca6b609ffda4c1fa5a5"
+      ]
+    },
+    {
+      "row_id": "1e23ba29343458dd298b620383e4378d93d91c3eac4a673ac398eebc85738f43",
+      "stratum": "cnn_false_negative_spam",
+      "query_text": "how come it takes so little time for a child who is afraid of the dark to become a teenager who wants to stay out all night?",
+      "true_label": "spam",
+      "assessment": "none",
+      "lexical_assessment": "none",
+      "reranked_assessment": "none",
+      "evidence": "Neither list retrieves the child/teenager-nighttime joke. References match fragments such as how come or all night; these fragments do not explain the message intent. The corpus spam label must not turn unrelated ham references into relevance ground truth.",
+      "useful_reference_ids": [],
+      "misleading_reference_ids": [
+        "98ad11ee76fd6802a59f5faaa27437ba255b739ebe6dbbb1034933fbfb63e1f3",
+        "6313ca6b47ded987a9f63e0aefee5c862cbc4500db7f6adc63380664f1beab1b",
+        "0f0f600ccd18fe90497379d2cf7834d32c187eda11118511b825a014b0ec70ca",
+        "59fc0d5044bf50cbef03d521fc7b25e4fea73cf0b0266fa60ea954214c89109b",
+        "424c1f1f5ba5b802384314354f14bd39ae56c682c780936b0ab93dfcf805faa6"
+      ]
+    },
+    {
+      "row_id": "202e491deb51d51e0383e9f20423a020901f39beb6339a85e5038c157e9d88c5",
+      "stratum": "cnn_false_negative_spam",
+      "query_text": "sexy singles are waiting for you! text your age followed by your gender as wither m or f e.g.23f. for gay men text your age followed by a g. e.g.23g.",
+      "true_label": "spam",
+      "assessment": "mixed",
+      "lexical_assessment": "mixed",
+      "reranked_assessment": "mixed",
+      "evidence": "The age-and-gender reply and paid chat invitation are useful parallels. The second reranked reference is a personal message using age to mean a long time, not a request for the recipient age, so it is a concrete misleading match.",
+      "useful_reference_ids": [
+        "3d5d6a8df9f5909ba086282a33b08db78396b9c3d4b318d19a86c2dd3e9d83e1",
+        "be44d94fa915525cb1dbce5d4a398596508015f2f7a9629f61db2dfe2edb7157"
+      ],
+      "misleading_reference_ids": [
+        "10cc913aa33798cbfc56f962a979948b017ef5770d8216f6403b3103070e5058",
+        "b96c49eda11ba98f048aa96bc119a5206e304030a2a7b20d264778d7d4a2bb0f"
+      ]
+    },
+    {
+      "row_id": "349715637bbe382a135fc847999522c00d4faf8ae0f666d0d7f76fd70b8686db",
+      "stratum": "cnn_false_negative_spam",
+      "query_text": "filthy stories and girls waiting for your",
+      "true_label": "spam",
+      "assessment": "misleading",
+      "lexical_assessment": "misleading",
+      "reranked_assessment": "misleading",
+      "evidence": "The short truncated query mentions adult stories/girls. Waiting for a letter, mail, or call and a personal update about girls provide only phrase overlap and do not recover that context. Reranking does not repair this candidate set.",
+      "useful_reference_ids": [],
+      "misleading_reference_ids": [
+        "10cc913aa33798cbfc56f962a979948b017ef5770d8216f6403b3103070e5058",
+        "64749f324c2a334accdb48230cdc4bb74dd7c0e4257921263fbc88cd31615f16",
+        "12b3efde331acf5a2df2440fdca09a459579b1ba69e9f4e5b61ae142a01a8a99",
+        "f64dd7a2839516221d850e3c703ef1c72958f375059294974aa31463194ba5fe"
+      ]
+    },
+    {
+      "row_id": "43734c8b3fb97ee04229c40ad59f8ad802eb27ee7b70d772c51a6e760b8c738d",
+      "stratum": "cnn_false_negative_spam",
+      "query_text": "tbs/persolvo. been chasing us since sept for£38 definitely not paying now thanks to your information. we will ignore them. kath. manchester.",
+      "true_label": "spam",
+      "assessment": "misleading",
+      "lexical_assessment": "misleading",
+      "reranked_assessment": "misleading",
+      "evidence": "The query is a named debt/payment complaint. Prize-claim and cash-draw references do not describe that complaint, despite sharing money language and the dataset spam label. The interpersonal chasing reference is also unrelated. Increased same-label agreement here would not establish better relevance.",
+      "useful_reference_ids": [],
+      "misleading_reference_ids": [
+        "3fbacc3e15272314e478ede813f4f1a2a2459c5eb3071d107a311fda8f56ba51",
+        "480de9533c298b0a0a9411dc82880776e8541edbb802c84965605390f0b7d816",
+        "7a0cee66284175771124eebdb5c9c2dace3cccd3911c39246022b0d897a4cfd8",
+        "55d574164bc97c89e8bf6671f8d2eb6cc6d3a5f02a6fc21be42e9c4fe78c80bf",
+        "407b9d4ac3ce4afc3e50cfcdddf7a8e3511a69082f9c9a454f8ef557ef3305ac",
+        "b89de3fe27f064946cbb1639f9b0b3813378cf3f3372f638b087c35498c70d61"
+      ]
+    },
+    {
+      "row_id": "00b0189d27c9e10989c80ab256eaeba2398af52647987aa249159398f4c0b652",
+      "stratum": "cnn_correct_spam",
+      "query_text": "private! your 2003 account statement for shows 800 un-redeemed s. i. m. points. call 08715203694 identifier code: 40533 expires 31/10/04",
+      "true_label": "spam",
+      "assessment": "useful",
+      "lexical_assessment": "useful",
+      "reranked_assessment": "useful",
+      "evidence": "Both methods return near-duplicate account-statement/SIM-points campaign templates with changed identifiers, numbers, or dates. These are useful textual analogues, but their presence shows residual template similarity across splits after exact-normalized-text deduplication; this is not evidence of generalization to new campaigns.",
+      "useful_reference_ids": [
+        "62c52121d0f18c66c759cea56deea86227580bd90f0e38b02e8bb83e3774ca3d",
+        "a2147de9cbdd13621dcc1953db28d43b0fb85800200585ea6059b0900dda5acd",
+        "fce2b1ef030f1ec1611cc6148fe655c75ecc229dd7e7d161c5597f641135c9c3",
+        "bc86ebb3742944867d3da495d88271c0bdd1967c0a9fe5841ad71aeadb4dfdab",
+        "6d049e1221cce367c3feba9d70c7102a41ef0985b970a3ae8e2ab83499772498"
+      ],
+      "misleading_reference_ids": []
+    },
+    {
+      "row_id": "0227c4f96d80f7ecacfea9dbfb58ee2ef9de431b1a85f82e57e4f11b5131dd1f",
+      "stratum": "cnn_correct_spam",
+      "query_text": "congratulations! thanks to a good friend u have won the £2,000 xmas prize. 2 claim is easy, just call 08718726978 now! only 10p per minute. bt-national-rate",
+      "true_label": "spam",
+      "assessment": "useful",
+      "lexical_assessment": "useful",
+      "reranked_assessment": "useful",
+      "evidence": "The first reference is almost the same Christmas-prize claim with a changed phone number/punctuation, and the others retain the prize/claim/call structure. Both lists are useful. The near-duplicate campaign template is a limitation of the exact-dedup split, so this easy trace should not be portrayed as a difficult generalization example.",
+      "useful_reference_ids": [
+        "55d574164bc97c89e8bf6671f8d2eb6cc6d3a5f02a6fc21be42e9c4fe78c80bf",
+        "09d62e6a5b37b906a5f004c75142b9aaa9f15b14a4016dedca458632ca6f4e74",
+        "7f64c0dfbb1ae64b3fec06be395833c360d3b9eb7ba91d35bab8034a1bf078e3",
+        "a374cfa0fc45f47759dfdba8f89e28c8161c9d42e6f9ad0d56d05e5af74ca335"
+      ],
+      "misleading_reference_ids": []
+    },
+    {
+      "row_id": "043de9073959b37b0a4bc57d1bc21b2ee1ea322f7b9187bea350bf7b0beca375",
+      "stratum": "cnn_correct_spam",
+      "query_text": "i don't know u and u don't know me. send chat to 86688 now and let's find each other! only 150p/msg rcvd. hg/suite342/2lands/row/w1j6hl ldn. 18 years or over.",
+      "true_label": "spam",
+      "assessment": "useful",
+      "lexical_assessment": "mixed",
+      "reranked_assessment": "useful",
+      "evidence": "Reranked references all invite the user to paid XChat with matching shortcode/provider terms. The lexical cash-balance message shares provider boilerplate but has a different cash offer. Reranking improves the type of service represented in the displayed examples.",
+      "useful_reference_ids": [
+        "c5c0fd88fe597b38a3be5114e4fe525baba921da231de5971c2cb89039816ae5",
+        "437a49e5e6954d0119d46967d3b7c66e0eab92d4fd79d7f7079039598e2e9dce",
+        "80d9c27024eeb07c46c8e32ec0325352adc3178a2165fa17db3be6dea3b395f3"
+      ],
+      "misleading_reference_ids": [
+        "0b618e31278564e3825d755fa95b1ddc782f4516c365a4f489a8993c9cf83a4e"
+      ]
+    },
+    {
+      "row_id": "04db974c3c9d2fdd09c3c87a676d759abcc09beea637271533e6cb35a1d8db19",
+      "stratum": "cnn_correct_spam",
+      "query_text": "the current leading bid is 151. to pause this auction send out. customer care: 08718726270",
+      "true_label": "spam",
+      "assessment": "useful",
+      "lexical_assessment": "mixed",
+      "reranked_assessment": "useful",
+      "evidence": "Auction bids, outbid notifications, and auction opt-out instructions match the query. Reranking adds an auction-subscription reference with the same customer-care number. The lexical discount-voucher message shares customer-care wording but concerns a different service.",
+      "useful_reference_ids": [
+        "07bd4a2ecb74ec56616cc656641e674b1b52b9a6f35bfff90ba9bde894d97ab2",
+        "8435338cdc9493b7a74b6e0acab5808ca5bd8437d2da7857064691e85f832f8f",
+        "3a9de15b367d12f1ccc875c514fa69c29f25f887250299f5d86c7393bcea72ee",
+        "5e456d5e19684a2a61de6ef85e911cd4ee8e67ac8f0f54ec593019f37f0ea6df"
+      ],
+      "misleading_reference_ids": [
+        "5200752a854aecf7466ec62a49a7c8409e87bdf67c1426e467fe888bc8fcc5a9"
+      ]
+    },
+    {
+      "row_id": "05ab805616374a505f65fb235849d12a174db4a7c7f4850e936b757183158581",
+      "stratum": "cnn_correct_spam",
+      "query_text": "sports fans - get the latest sports news str* 2 ur mobile 1 wk free plus a free tone txt sport on to 8007 www.getzed.co.uk 0870141701216+ norm 4txt/120p",
+      "true_label": "spam",
+      "assessment": "mixed",
+      "lexical_assessment": "mixed",
+      "reranked_assessment": "mixed",
+      "evidence": "The weekly free-tone references match the promotion/subscription mechanism, and the Orange reference adds news/sport context. None reproduces the exact sports-news offer. The Halloween tone list mostly shares the provider and shortcode; this is a broader thematic match rather than a verified equivalent offer.",
+      "useful_reference_ids": [
+        "fb94f60fee184e2a1e01f16816184e8022a549877106dadc1c480b7ca4166275",
+        "3399b80d89224d92f183f7f8f840298e8b4b7cc1efee04aa37407c72edef6a1b",
+        "8b1c29af701310ac0d9cfb825c1a3305207594a901370728223c071b3fb94b91"
+      ],
+      "misleading_reference_ids": [
+        "d801acd2467e71f68c0080fdbaa67fa3166579e38f3d5424bfd317dfec84e61e"
+      ]
+    },
+    {
+      "row_id": "2dc539a6d8c51e3a9452f3a0a08e38061fc812f025105dce6600662844db2c88",
+      "stratum": "baseline_false_positive_ham",
+      "query_text": "i am waiting for your call sir.",
+      "true_label": "ham",
+      "assessment": "useful",
+      "lexical_assessment": "useful",
+      "reranked_assessment": "useful",
+      "evidence": "Both lists contain close paraphrases of waiting for a call, including sir and the same request. These references provide a useful benign conversational analogue despite the archived baseline false-positive classification.",
+      "useful_reference_ids": [
+        "199bbde098179a0c4cceb130757d4d9fdab53833555a0541b0c066f8adb5180a",
+        "10cc913aa33798cbfc56f962a979948b017ef5770d8216f6403b3103070e5058",
+        "5c2a3a37e54683d6a7a113f2a89eb67cec656002f0c1f8ab94c380c6238a9ae2",
+        "5ec2c8edc9e80797d1fd901890f88b763f80f7e73fcaac466c2bcac43c98df07"
+      ],
+      "misleading_reference_ids": []
+    },
+    {
+      "row_id": "3bd1edfc50a75bb044d41b4ef9ee49aae43797a93f14543f53c0d914e2c06041",
+      "stratum": "baseline_false_positive_ham",
+      "query_text": "can u get pic msgs to your phone?",
+      "true_label": "ham",
+      "assessment": "mixed",
+      "lexical_assessment": "mixed",
+      "reranked_assessment": "mixed",
+      "evidence": "No pic, please re-send directly relates to receiving a picture message. The other references concern phone choice, a dead battery, gaming access, or asking an opinion; they do not answer the picture-messaging capability context. Reranking retains one useful match but does not make the full list consistently relevant.",
+      "useful_reference_ids": [
+        "f0666ccedcc65b3762af7cf9692cfbfdf35a03496d2c52a89fe1b50fb159433e"
+      ],
+      "misleading_reference_ids": [
+        "b42d0abcc79a81dc8ba2fb004cb34fe6cd6f71b44d38b7d3334f02838753b3c0",
+        "78284ee5176303e4b6f64c9d8d3d526d5958e29c54cebc5ec3261dcd0a3439d3",
+        "f556695d2f334ef40edc8d437eda146f388ca7416c137e553a892bc8186263ac",
+        "bb8688cbbc00f83acce6b2156df3925463858b358578842f8ad026b1433ec6aa"
+      ]
+    },
+    {
+      "row_id": "50f266d2c4e394ad0e417819e84998eef000cd5c85726dbb77581048b504f75b",
+      "stratum": "baseline_false_positive_ham",
+      "query_text": "nokia phone is lovly..",
+      "true_label": "ham",
+      "assessment": "misleading",
+      "lexical_assessment": "none",
+      "reranked_assessment": "misleading",
+      "evidence": "The query is a benign short opinion about a Nokia phone. Reranking prioritizes Nokia prize/auction promotions because of product similarity, introducing unsolicited-offer intent absent from the query. The lexical list is also generic phone conversation. This is a clear case where related product words can make references misleading for a spam explanation.",
+      "useful_reference_ids": [],
+      "misleading_reference_ids": [
+        "6fcf1be10ec0c70c5090972222fa54a2ce2a7a2008e0af0341e516ad958765cb",
+        "03986d21629f73c88832d0f74a9935963516be0fb587d6d11baaa8d15fddd63a",
+        "478e6eeae9c2b76065f12d681e78172112cfef5c412a0751dce378c8b879ad00",
+        "28ee08ab53e5c6bdeac16acc7b8a0538c649a2fad81a690c76e22a77ca89138c",
+        "c84677924782c3c64d2a4addbc9eba4523303e1e4f48d739a72b62992c1a4dc9",
+        "547a3edc94b6daa667672da140b06eec36cfd0d7a94546898826c6cc6305b864"
+      ]
+    },
+    {
+      "row_id": "684c7a43ac0ba2c3074c47117b88e3c5edb72cdbecd9580864d32a2ecfb202a8",
+      "stratum": "baseline_false_positive_ham",
+      "query_text": "fighting with the world is easy, u either win or lose bt fightng with some1 who is close to u is dificult if u lose - u lose if u win - u still lose.",
+      "true_label": "ham",
+      "assessment": "mixed",
+      "lexical_assessment": "mixed",
+      "reranked_assessment": "mixed",
+      "evidence": "Relationship conflict and losing close people partly match the reflective message. Reranking removes the lexical weight-loss match, which uses lose in a different sense. The broad philosophical reference is only weakly related, so the result remains mixed rather than an exact paraphrase.",
+      "useful_reference_ids": [
+        "298cc95983a0a4d08a005ee341d05ac87a2ac04437c2a21eb6c5dc9ef9195315",
+        "30c0be080ae0453712bbe4f23ede39a268abe0225979b61ad81a8eba517f5fc0"
+      ],
+      "misleading_reference_ids": [
+        "c3cf31bbdd27ff21b376f87eb0b9f156ae59be9c88978d5117112bd97fdb5399"
+      ]
+    },
+    {
+      "row_id": "ac8493fdd6351fccb21e1ea7cd4d0506b2e4f7732397d4c1cf5389b555615959",
+      "stratum": "baseline_false_positive_ham",
+      "query_text": "we have sent jd for customer service cum accounts executive to ur mail id, for details contact us",
+      "true_label": "ham",
+      "assessment": "mixed",
+      "lexical_assessment": "mixed",
+      "reranked_assessment": "mixed",
+      "evidence": "The query describes emailing a job description for a customer-service/accounts role. Email/file correspondence references offer partial benign context. The leading reranked delivery announcement and freephone customer-service alert share job-title words but have a different purpose; treating them as proof of spam would be misleading.",
+      "useful_reference_ids": [
+        "e512e4848920f879dea7f61a1bc4ce312537f969c8c3d73545cff51b95a01d48",
+        "3d275ecc75aa6fd5d85ab253ee39b9e21b26ae8497b5493875e65116d8e4cedc",
+        "90659a46dace70ddf90e8bf605e64f3fff6b7844834030e71e80c7526421e133"
+      ],
+      "misleading_reference_ids": [
+        "34ea67114771270349cd4298714069f5957e859064303579e38a2e235667fe32",
+        "db11cad293bc9fe015b2acaac2cffa542183dbe19f57b6aade1d67a1a48f0fae",
+        "33364b31328981094c2711a4a7196b28ebe69aeac023db2f49fff174ab14500b"
+      ]
+    },
+    {
+      "row_id": "00bcc0765a12e48368f437cd5d974f5d0429ac197a2c631254a7e372762f0aa0",
+      "stratum": "both_correct_ham",
+      "query_text": "i ask if u meeting da ge tmr nite...",
+      "true_label": "ham",
+      "assessment": "useful",
+      "lexical_assessment": "useful",
+      "reranked_assessment": "useful",
+      "evidence": "Both lists retain a close paraphrase about meeting Da Ge tomorrow night, and the remaining messages concern arranging a meeting/lunch with the same conversational shorthand. Reranking keeps the most specific match first.",
+      "useful_reference_ids": [
+        "e4cf2e56e55120f824fc6f9db6212180574adf3bf6fec26e3231bd5ea1f0e14c",
+        "a6bfcaf6a9926e6501c13550a5e2a8031a8e04a61ea1ee221093a39aa71c7104",
+        "8d93b1c512361d388be7cdc2cf9bfec984e96f70f4484206c030257ffb0a6c5c",
+        "abfef33e0b61244b417bb8fff0ba745f9179d528d98b0ddf5f5a84b980076f03"
+      ],
+      "misleading_reference_ids": []
+    },
+    {
+      "row_id": "00ee0e75407ba69e591a421023b26053111524a1b6dd7387a62e97389627794b",
+      "stratum": "both_correct_ham",
+      "query_text": "s:)8 min to go for lunch:)",
+      "true_label": "ham",
+      "assessment": "mixed",
+      "lexical_assessment": "mixed",
+      "reranked_assessment": "mixed",
+      "evidence": "The two lunch messages are useful thematic matches and reranking moves them above unrelated activity plans. The ten-minute-delay reference preserves only timing, not lunch, so it is weak. Lexical aptitude-class and yoga references share go for but have unrelated activities.",
+      "useful_reference_ids": [
+        "ad7e6bcd1cf6c254a7df202b4f3236f98b02645e6885dd9d4fa0f80c73f303ab",
+        "6adbeb6ab4a248aedf05d27d1f8a8290b456ae0f748eb1746877aa059844ab13"
+      ],
+      "misleading_reference_ids": [
+        "fb84bc0a24de8bd189ed5ec61c5f8f18692d550a753d8068e4b06f56ea39b803",
+        "ced11dc4d474012567b7680cfb317ad9f82add675b3fb5c1cf481a231c2622ef"
+      ]
+    },
+    {
+      "row_id": "0139dd9e3c1c74f29e5b760456e6da40dbff4bd0f9814fd63239b529c2920803",
+      "stratum": "both_correct_ham",
+      "query_text": "thts wat wright brother did to fly..",
+      "true_label": "ham",
+      "assessment": "none",
+      "lexical_assessment": "none",
+      "reranked_assessment": "none",
+      "evidence": "No displayed reference identifies the Wright brothers or their flight experiment. References match shorthand or brother in unrelated senses; the birds message is only a weak broad flight association. All references being ham does not make this a successful relevance result.",
+      "useful_reference_ids": [],
+      "misleading_reference_ids": [
+        "90c7c15d3cc1e8ad42771f3957eeac4a75d93296a68e6282d96563baea7fa743",
+        "6e75d7b443920cdb3b68a7bafc257f09eae7e743f82343175d4c8b5e7fdca953",
+        "29b8ff8c9bb6e16e379c4c825bce539b2e158611ec31d22c7cb7cd7b08b149b8",
+        "906d6aa91c602afb2b6eb749bbdc70ed3db269dd478e76f9c785998c472cab10",
+        "87af592d8d18d2eda1159f98f4d8bd975d7d0a454e42f59d13cd9233a35ee258"
+      ]
+    },
+    {
+      "row_id": "026f13d6d0b0c2f2e55532ff2618ae354d65139fb6fb11e94ce1011f71030807",
+      "stratum": "both_correct_ham",
+      "query_text": "by the way, i've put a skip right outside the front of the house so you can see which house it is. just pull up before it.",
+      "true_label": "ham",
+      "assessment": "none",
+      "lexical_assessment": "none",
+      "reranked_assessment": "none",
+      "evidence": "The query gives directions using a skip outside a house as a landmark. The outputs discuss being at home, leaving a house, or unrelated by-the-way remarks; none supplies a meaningful parallel to the landmark/directions content. Same-label agreement masks this weak relevance.",
+      "useful_reference_ids": [],
+      "misleading_reference_ids": [
+        "fb2de67ff8318adf62b9372c546a664698dc4908773945051db0536ab95e7268",
+        "e115221588255de3382e508bc4208b934285d6efb00482a845b58244cdd3badf",
+        "c5c168e0a69cc64aa1bcea7b3587c958666a55244312bc47aee53320b0a55ac2"
+      ]
+    },
+    {
+      "row_id": "02a35267b74a6c2db83f8fb0866d511fd8688ca144f932f8b12714e9fc88e994",
+      "stratum": "both_correct_ham",
+      "query_text": "she went to attend another two rounds today..but still did't reach home..",
+      "true_label": "ham",
+      "assessment": "none",
+      "lexical_assessment": "none",
+      "reranked_assessment": "none",
+      "evidence": "The query reports a woman still away after two rounds of an activity. Generic went-to messages, a direct question about what she said, and I am home are weak or mismatched. The first reranked reference shares a woman not making an expected event but lacks the rounds/return-home context; it is only partial, not a strong explanatory example.",
+      "useful_reference_ids": [],
+      "misleading_reference_ids": [
+        "ca646efb2c3913979ee0d91bffa7c7fe310858b2828f477553233c8b993f143d",
+        "c15dc87ed4310f1bafb4b3492ed495eb94a434eb3af6311f6f2b17cc529a73b3",
+        "5513e53cbd49149b19d1aa7da5869333626f2b28206a60024a26e1712d4063d2",
+        "d400ad18c8e23a621f7045621e98f039bb73e60c0f711fcf371b0718c712a715",
+        "2f28a5ee1ddc9bf7cee0f1fab8c52f5911e24013f248e44831757ea9dd67e930"
+      ]
+    }
+  ]
+}

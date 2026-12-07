@@ -1,0 +1,9 @@
+{
+  "model": "cnn",
+  "seed": 539,
+  "checkpoint": "models/final/cnn/seed_539/best_checkpoint.pt",
+  "checkpoint_sha256": "6d9b7da45f37cd1d4496f8c610f2614c35becf7deb9527d98a75094bc6c8a155",
+  "threshold": 0.55,
+  "retrieval_index": "artifacts/retrieval",
+  "selection_rule": "maximum validation spam F1 at frozen dev threshold; ties precision, lower dev BCE, model name, seed"
+}

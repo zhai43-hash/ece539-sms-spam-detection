@@ -1,0 +1,24 @@
+{
+  "checkpoint": "models/final/mean/seed_540/best_checkpoint.pt",
+  "checkpoint_sha256": "1f7ff25820a93a6a1d67ef7fcf00c78bacd36559a0498c43d4e8da807e034be3",
+  "state_dict_sha256": "eb73566f7c2389f812bcf3a417fed679ab5a435c1576a8d4f8b5f77b25534550",
+  "vocabulary": "models/final/vocab.json",
+  "vocabulary_sha256": "0888c64020e6b9ddbc07e34600fa94800081a92c05757904e54efb405802649f",
+  "model_type": "mean",
+  "seed": 540,
+  "model_parameter_count": 201025,
+  "best_epoch": 10,
+  "validation_loss": 0.10034383225040534,
+  "fixed_threshold": 0.5,
+  "validation_selected_threshold": 0.55,
+  "loader": "src.final_models.load_final_checkpoint(path) -> (eval_model, vocabulary, metadata)",
+  "optimizer_state_stored": false,
+  "model_config": {
+    "embedding_dim": 64,
+    "hidden_dim": 32,
+    "conv_channels": 64,
+    "kernel_size": 3,
+    "dropout": 0.2,
+    "head": "Linear(64,32), ReLU, Dropout(0.2), Linear(32,1)"
+  }
+}

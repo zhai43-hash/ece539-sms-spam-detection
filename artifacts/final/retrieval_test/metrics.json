@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-12-07T04:09:49.852707+00:00",
+  "finished_at_utc": "2026-12-07T04:10:06.700703+00:00",
+  "partition": "test",
+  "test_evaluated": true,
+  "freeze": {
+    "path": "artifacts\\final\\frozen_system.json",
+    "sha256": "fd7ab34c7deec3ddcaee6bab01fb2840ccf7d76c42fc9a677c3ec1ac670fa8c9",
+    "retrieval_manifest_sha256": "b86e17c1346c3fd9ac5ac744abfb89f28ed08f219734c68da841e117c0c0357a"
+  },
+  "purpose": "Retrieval diagnostics only. Labels are NOT relevance judgments; no relevance benchmark or precision@3 claim.",
+  "query_count": 773,
+  "query_class_counts": {
+    "ham": 677,
+    "spam": 96
+  },
+  "query_csv_sha256": "79373dcf11d898b649081c77e22af405638c012109a5866320aff89f8cbe1959",
+  "reference_partition": "train",
+  "reference_count": 3612,
+  "train_query_overlap": 0,
+  "index_provenance": {
+    "index_manifest_sha256": "b86e17c1346c3fd9ac5ac744abfb89f28ed08f219734c68da841e117c0c0357a",
+    "reference_partition": "train",
+    "encoder_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "lexical_top3": {
+    "queries": 773,
+    "covered_queries": 772,
+    "coverage": 0.9987063389391979,
+    "queries_with_three_references": 772,
+    "three_reference_coverage": 0.9987063389391979,
+    "mean_label_agreement_given_coverage": 0.9689119170984456,
+    "definition": "Per covered query: same-label references / returned references; average over covered queries. Not relevance accuracy.",
+    "by_true_class": {
+      "ham": {
+        "queries": 677,
+        "covered_queries": 676,
+        "coverage": 0.9985228951255539,
+        "mean_label_agreement_given_coverage": 0.9866863905325444
+      },
+      "spam": {
+        "queries": 96,
+        "covered_queries": 96,
+        "coverage": 1.0,
+        "mean_label_agreement_given_coverage": 0.84375
+      }
+    }
+  },
+  "reranked_top3": {
+    "queries": 773,
+    "covered_queries": 772,
+    "coverage": 0.9987063389391979,
+    "queries_with_three_references": 772,
+    "three_reference_coverage": 0.9987063389391979,
+    "mean_label_agreement_given_coverage": 0.9771157167530226,
+    "definition": "Per covered query: same-label references / returned references; average over covered queries. Not relevance accuracy.",
+    "by_true_class": {
+      "ham": {
+        "queries": 677,
+        "covered_queries": 676,
+        "coverage": 0.9985228951255539,
+        "mean_label_agreement_given_coverage": 0.9842209072978303
+      },
+      "spam": {
+        "queries": 96,
+        "covered_queries": 96,
+        "coverage": 1.0,
+        "mean_label_agreement_given_coverage": 0.9270833333333334
+      }
+    }
+  },
+  "latency": {
+    "device": "cpu",
+    "cpu_threads": 2,
+    "index_load_seconds": 0.12073639989830554,
+    "encoder_load_seconds": 8.81046920013614,
+    "full_partition_batch_seconds": 7.705615600105375,
+    "encoding_batch_size": 32,
+    "amortized_batch_seconds_per_query": 0.009968454851365298,
+    "warm_single_query_count": 20,
+    "warm_single_query_mean_seconds": 0.009150225017219783,
+    "warm_single_query_median_seconds": 0.008711200091056526,
+    "warm_single_query_p95_seconds": 0.012592775071971119,
+    "warm_scope": "TF-IDF lookup + MiniLM query encoding + cosine rerank; excludes index/model load and warmup. No query embedding cache.",
+    "caveat": "Local CPU timing; batched amortized time is not interactive latency or a hardware-independent guarantee."
+  },
+  "python": "3.11.11"
+}

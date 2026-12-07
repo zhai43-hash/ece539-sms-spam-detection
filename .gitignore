@@ -205,6 +205,10 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
+# Isolated final-project runtime and downloaded frozen transformer weights
+.venv-final/
+models/retrieval_encoder/
+
 # Ruff stuff:
 .ruff_cache/
 

@@ -1,0 +1,620 @@
+{
+  "started_at_utc": "2026-12-07T04:09:38.781784+00:00",
+  "selection_sha256": "8dce14541c62977868ab0daf931d84dd3aa6e88993b502fc3b6782b6625db4b7",
+  "selection": "artifacts/final/classification/frozen_selection.json",
+  "policy": "all frozen candidates; no optimization or threshold selection",
+  "finished_at_utc": "2026-12-07T04:09:39.193106+00:00",
+  "status": "completed",
+  "test_evaluated": true,
+  "test_sha256": "79373dcf11d898b649081c77e22af405638c012109a5866320aff89f8cbe1959",
+  "runs": [
+    {
+      "model_type": "mean",
+      "seed": 539,
+      "test_loss": 0.06882851450363076,
+      "test_rows": 773,
+      "test_sha256": "79373dcf11d898b649081c77e22af405638c012109a5866320aff89f8cbe1959",
+      "checkpoint_sha256": "d28e04ab941d59a8844445ffd15626c98f4eba0cd6a9b3c1b2ecf6d5a8b11a34",
+      "model_parameter_count": 201025,
+      "test_fixed_threshold": {
+        "threshold": 0.5,
+        "accuracy": 0.9767141009055628,
+        "spam_precision": 0.90625,
+        "spam_recall": 0.90625,
+        "spam_f1": 0.90625,
+        "roc_auc": 0.9928298867552929,
+        "average_precision": 0.9668354609780558,
+        "confusion_matrix": [
+          [
+            668,
+            9
+          ],
+          [
+            9,
+            87
+          ]
+        ],
+        "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+        "tn": 668,
+        "fp": 9,
+        "fn": 9,
+        "tp": 87
+      },
+      "test_selected_threshold": {
+        "threshold": 0.5,
+        "accuracy": 0.9767141009055628,
+        "spam_precision": 0.90625,
+        "spam_recall": 0.90625,
+        "spam_f1": 0.90625,
+        "roc_auc": 0.9928298867552929,
+        "average_precision": 0.9668354609780558,
+        "confusion_matrix": [
+          [
+            668,
+            9
+          ],
+          [
+            9,
+            87
+          ]
+        ],
+        "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+        "tn": 668,
+        "fp": 9,
+        "fn": 9,
+        "tp": 87
+      }
+    },
+    {
+      "model_type": "cnn",
+      "seed": 539,
+      "test_loss": 0.059585947736153166,
+      "test_rows": 773,
+      "test_sha256": "79373dcf11d898b649081c77e22af405638c012109a5866320aff89f8cbe1959",
+      "checkpoint_sha256": "6d9b7da45f37cd1d4496f8c610f2614c35becf7deb9527d98a75094bc6c8a155",
+      "model_parameter_count": 213377,
+      "test_fixed_threshold": {
+        "threshold": 0.5,
+        "accuracy": 0.9831824062095731,
+        "spam_precision": 0.9368421052631579,
+        "spam_recall": 0.9270833333333334,
+        "spam_f1": 0.9319371727748691,
+        "roc_auc": 0.9912912358444116,
+        "average_precision": 0.9772352535905099,
+        "confusion_matrix": [
+          [
+            671,
+            6
+          ],
+          [
+            7,
+            89
+          ]
+        ],
+        "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+        "tn": 671,
+        "fp": 6,
+        "fn": 7,
+        "tp": 89
+      },
+      "test_selected_threshold": {
+        "threshold": 0.55,
+        "accuracy": 0.9857697283311773,
+        "spam_precision": 0.956989247311828,
+        "spam_recall": 0.9270833333333334,
+        "spam_f1": 0.9417989417989417,
+        "roc_auc": 0.9912912358444116,
+        "average_precision": 0.9772352535905099,
+        "confusion_matrix": [
+          [
+            673,
+            4
+          ],
+          [
+            7,
+            89
+          ]
+        ],
+        "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+        "tn": 673,
+        "fp": 4,
+        "fn": 7,
+        "tp": 89
+      }
+    },
+    {
+      "model_type": "mean",
+      "seed": 540,
+      "test_loss": 0.077096038742562,
+      "test_rows": 773,
+      "test_sha256": "79373dcf11d898b649081c77e22af405638c012109a5866320aff89f8cbe1959",
+      "checkpoint_sha256": "1f7ff25820a93a6a1d67ef7fcf00c78bacd36559a0498c43d4e8da807e034be3",
+      "model_parameter_count": 201025,
+      "test_fixed_threshold": {
+        "threshold": 0.5,
+        "accuracy": 0.9715394566623544,
+        "spam_precision": 0.8627450980392157,
+        "spam_recall": 0.9166666666666666,
+        "spam_f1": 0.8888888888888888,
+        "roc_auc": 0.9892140571147219,
+        "average_precision": 0.9571298694135169,
+        "confusion_matrix": [
+          [
+            663,
+            14
+          ],
+          [
+            8,
+            88
+          ]
+        ],
+        "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+        "tn": 663,
+        "fp": 14,
+        "fn": 8,
+        "tp": 88
+      },
+      "test_selected_threshold": {
+        "threshold": 0.55,
+        "accuracy": 0.9741267787839586,
+        "spam_precision": 0.88,
+        "spam_recall": 0.9166666666666666,
+        "spam_f1": 0.8979591836734694,
+        "roc_auc": 0.9892140571147219,
+        "average_precision": 0.9571298694135169,
+        "confusion_matrix": [
+          [
+            665,
+            12
+          ],
+          [
+            8,
+            88
+          ]
+        ],
+        "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+        "tn": 665,
+        "fp": 12,
+        "fn": 8,
+        "tp": 88
+      }
+    },
+    {
+      "model_type": "cnn",
+      "seed": 540,
+      "test_loss": 0.05746246124455105,
+      "test_rows": 773,
+      "test_sha256": "79373dcf11d898b649081c77e22af405638c012109a5866320aff89f8cbe1959",
+      "checkpoint_sha256": "e71a398ad103f4cb5884c0ea7e005aa515dfa55cb8f706fd8bb427d23283ab6e",
+      "model_parameter_count": 213377,
+      "test_fixed_threshold": {
+        "threshold": 0.5,
+        "accuracy": 0.9857697283311773,
+        "spam_precision": 0.967032967032967,
+        "spam_recall": 0.9166666666666666,
+        "spam_f1": 0.9411764705882353,
+        "roc_auc": 0.988290866568193,
+        "average_precision": 0.9723621072858936,
+        "confusion_matrix": [
+          [
+            674,
+            3
+          ],
+          [
+            8,
+            88
+          ]
+        ],
+        "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+        "tn": 674,
+        "fp": 3,
+        "fn": 8,
+        "tp": 88
+      },
+      "test_selected_threshold": {
+        "threshold": 0.65,
+        "accuracy": 0.9857697283311773,
+        "spam_precision": 0.9775280898876404,
+        "spam_recall": 0.90625,
+        "spam_f1": 0.9405405405405406,
+        "roc_auc": 0.988290866568193,
+        "average_precision": 0.9723621072858936,
+        "confusion_matrix": [
+          [
+            675,
+            2
+          ],
+          [
+            9,
+            87
+          ]
+        ],
+        "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+        "tn": 675,
+        "fp": 2,
+        "fn": 9,
+        "tp": 87
+      }
+    },
+    {
+      "model_type": "mean",
+      "seed": 541,
+      "test_loss": 0.08187291506595938,
+      "test_rows": 773,
+      "test_sha256": "79373dcf11d898b649081c77e22af405638c012109a5866320aff89f8cbe1959",
+      "checkpoint_sha256": "c78a54ceb0334844718ff866aa3f88e497f73f3ad3dddaf9fb9394d829dd2b5b",
+      "model_parameter_count": 201025,
+      "test_fixed_threshold": {
+        "threshold": 0.5,
+        "accuracy": 0.9715394566623544,
+        "spam_precision": 0.8775510204081632,
+        "spam_recall": 0.8958333333333334,
+        "spam_f1": 0.8865979381443299,
+        "roc_auc": 0.9868137616937469,
+        "average_precision": 0.9576228340153998,
+        "confusion_matrix": [
+          [
+            665,
+            12
+          ],
+          [
+            10,
+            86
+          ]
+        ],
+        "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+        "tn": 665,
+        "fp": 12,
+        "fn": 10,
+        "tp": 86
+      },
+      "test_selected_threshold": {
+        "threshold": 0.6,
+        "accuracy": 0.9715394566623544,
+        "spam_precision": 0.8936170212765957,
+        "spam_recall": 0.875,
+        "spam_f1": 0.8842105263157894,
+        "roc_auc": 0.9868137616937469,
+        "average_precision": 0.9576228340153998,
+        "confusion_matrix": [
+          [
+            667,
+            10
+          ],
+          [
+            12,
+            84
+          ]
+        ],
+        "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+        "tn": 667,
+        "fp": 10,
+        "fn": 12,
+        "tp": 84
+      }
+    },
+    {
+      "model_type": "cnn",
+      "seed": 541,
+      "test_loss": 0.07130484444897665,
+      "test_rows": 773,
+      "test_sha256": "79373dcf11d898b649081c77e22af405638c012109a5866320aff89f8cbe1959",
+      "checkpoint_sha256": "35f460183e9402d23847b9ab0cb9702f9a1a8116fa474c44f45ff09f123afb4e",
+      "model_parameter_count": 213377,
+      "test_fixed_threshold": {
+        "threshold": 0.5,
+        "accuracy": 0.9754204398447607,
+        "spam_precision": 0.9052631578947369,
+        "spam_recall": 0.8958333333333334,
+        "spam_f1": 0.900523560209424,
+        "roc_auc": 0.9867060561299852,
+        "average_precision": 0.964189548064061,
+        "confusion_matrix": [
+          [
+            668,
+            9
+          ],
+          [
+            10,
+            86
+          ]
+        ],
+        "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+        "tn": 668,
+        "fp": 9,
+        "fn": 10,
+        "tp": 86
+      },
+      "test_selected_threshold": {
+        "threshold": 0.45,
+        "accuracy": 0.9754204398447607,
+        "spam_precision": 0.8969072164948454,
+        "spam_recall": 0.90625,
+        "spam_f1": 0.9015544041450777,
+        "roc_auc": 0.9867060561299852,
+        "average_precision": 0.964189548064061,
+        "confusion_matrix": [
+          [
+            667,
+            10
+          ],
+          [
+            9,
+            87
+          ]
+        ],
+        "confusion_matrix_order": "rows=true ham/spam, columns=predicted ham/spam",
+        "tn": 667,
+        "fp": 10,
+        "fn": 9,
+        "tp": 87
+      }
+    }
+  ],
+  "test": {
+    "by_model": {
+      "mean": {
+        "seeds": [
+          539,
+          540,
+          541
+        ],
+        "n_runs": 3,
+        "fixed_threshold": {
+          "accuracy": {
+            "mean": 0.9732643380767572,
+            "sample_std": 0.002987582246776887,
+            "values": [
+              0.9767141009055628,
+              0.9715394566623544,
+              0.9715394566623544
+            ]
+          },
+          "spam_precision": {
+            "mean": 0.8821820394824597,
+            "sample_std": 0.022119083997856594,
+            "values": [
+              0.90625,
+              0.8627450980392157,
+              0.8775510204081632
+            ]
+          },
+          "spam_recall": {
+            "mean": 0.90625,
+            "sample_std": 0.01041666666666663,
+            "values": [
+              0.90625,
+              0.9166666666666666,
+              0.8958333333333334
+            ]
+          },
+          "spam_f1": {
+            "mean": 0.8939122756777396,
+            "sample_std": 0.010746008324841898,
+            "values": [
+              0.90625,
+              0.8888888888888888,
+              0.8865979381443299
+            ]
+          },
+          "roc_auc": {
+            "mean": 0.9896192351879206,
+            "sample_std": 0.0030284595328799275,
+            "values": [
+              0.9928298867552929,
+              0.9892140571147219,
+              0.9868137616937469
+            ]
+          },
+          "average_precision": {
+            "mean": 0.9605293881356575,
+            "sample_std": 0.005466778717389496,
+            "values": [
+              0.9668354609780558,
+              0.9571298694135169,
+              0.9576228340153998
+            ]
+          }
+        },
+        "selected_threshold": {
+          "accuracy": {
+            "mean": 0.9741267787839586,
+            "sample_std": 0.002587322121604174,
+            "values": [
+              0.9767141009055628,
+              0.9741267787839586,
+              0.9715394566623544
+            ]
+          },
+          "spam_precision": {
+            "mean": 0.8932890070921986,
+            "sample_std": 0.013128073734515442,
+            "values": [
+              0.90625,
+              0.88,
+              0.8936170212765957
+            ]
+          },
+          "spam_recall": {
+            "mean": 0.8993055555555556,
+            "sample_std": 0.0216840208277722,
+            "values": [
+              0.90625,
+              0.9166666666666666,
+              0.875
+            ]
+          },
+          "spam_f1": {
+            "mean": 0.8961399033297529,
+            "sample_std": 0.011131798407985439,
+            "values": [
+              0.90625,
+              0.8979591836734694,
+              0.8842105263157894
+            ]
+          },
+          "roc_auc": {
+            "mean": 0.9896192351879206,
+            "sample_std": 0.0030284595328799275,
+            "values": [
+              0.9928298867552929,
+              0.9892140571147219,
+              0.9868137616937469
+            ]
+          },
+          "average_precision": {
+            "mean": 0.9605293881356575,
+            "sample_std": 0.005466778717389496,
+            "values": [
+              0.9668354609780558,
+              0.9571298694135169,
+              0.9576228340153998
+            ]
+          }
+        }
+      },
+      "cnn": {
+        "seeds": [
+          539,
+          540,
+          541
+        ],
+        "n_runs": 3,
+        "fixed_threshold": {
+          "accuracy": {
+            "mean": 0.9814575247951703,
+            "sample_std": 0.005385940490209926,
+            "values": [
+              0.9831824062095731,
+              0.9857697283311773,
+              0.9754204398447607
+            ]
+          },
+          "spam_precision": {
+            "mean": 0.9363794100636206,
+            "sample_std": 0.030887503870968624,
+            "values": [
+              0.9368421052631579,
+              0.967032967032967,
+              0.9052631578947369
+            ]
+          },
+          "spam_recall": {
+            "mean": 0.9131944444444444,
+            "sample_std": 0.0159117211630411,
+            "values": [
+              0.9270833333333334,
+              0.9166666666666666,
+              0.8958333333333334
+            ]
+          },
+          "spam_f1": {
+            "mean": 0.9245457345241761,
+            "sample_std": 0.021310556072690126,
+            "values": [
+              0.9319371727748691,
+              0.9411764705882353,
+              0.900523560209424
+            ]
+          },
+          "roc_auc": {
+            "mean": 0.9887627195141966,
+            "sample_std": 0.0023287232887112316,
+            "values": [
+              0.9912912358444116,
+              0.988290866568193,
+              0.9867060561299852
+            ]
+          },
+          "average_precision": {
+            "mean": 0.9712623029801548,
+            "sample_std": 0.006592024370699488,
+            "values": [
+              0.9772352535905099,
+              0.9723621072858936,
+              0.964189548064061
+            ]
+          }
+        },
+        "selected_threshold": {
+          "accuracy": {
+            "mean": 0.9823199655023718,
+            "sample_std": 0.005975164493553711,
+            "values": [
+              0.9857697283311773,
+              0.9857697283311773,
+              0.9754204398447607
+            ]
+          },
+          "spam_precision": {
+            "mean": 0.9438081845647712,
+            "sample_std": 0.041895544130738475,
+            "values": [
+              0.956989247311828,
+              0.9775280898876404,
+              0.8969072164948454
+            ]
+          },
+          "spam_recall": {
+            "mean": 0.9131944444444444,
+            "sample_std": 0.012028130608117225,
+            "values": [
+              0.9270833333333334,
+              0.90625,
+              0.90625
+            ]
+          },
+          "spam_f1": {
+            "mean": 0.9279646288281866,
+            "sample_std": 0.022880578429991895,
+            "values": [
+              0.9417989417989417,
+              0.9405405405405406,
+              0.9015544041450777
+            ]
+          },
+          "roc_auc": {
+            "mean": 0.9887627195141966,
+            "sample_std": 0.0023287232887112316,
+            "values": [
+              0.9912912358444116,
+              0.988290866568193,
+              0.9867060561299852
+            ]
+          },
+          "average_precision": {
+            "mean": 0.9712623029801548,
+            "sample_std": 0.006592024370699488,
+            "values": [
+              0.9772352535905099,
+              0.9723621072858936,
+              0.964189548064061
+            ]
+          }
+        }
+      }
+    },
+    "paired_deltas": [
+      {
+        "seed": 539,
+        "cnn_minus_mean_spam_f1_at_0.5": 0.025687172774869094
+      },
+      {
+        "seed": 540,
+        "cnn_minus_mean_spam_f1_at_0.5": 0.05228758169934644
+      },
+      {
+        "seed": 541,
+        "cnn_minus_mean_spam_f1_at_0.5": 0.013925622065094179
+      }
+    ],
+    "standard_deviation_note": "Sample SD across initialization seeds on one fixed split; not uncertainty across datasets or splits."
+  },
+  "selected_for_demo": {
+    "model_type": "cnn",
+    "seed": 539,
+    "checkpoint": "models/final/cnn/seed_539/best_checkpoint.pt",
+    "threshold": 0.55
+  },
+  "interpretation": "One fixed audited holdout, evaluated only after freeze. Seed SD is not a confidence interval; no test-based tuning."
+}
