@@ -1,0 +1,117 @@
+{
+  "query": "Congratulations! You have won a free prize. Call now.",
+  "model": {
+    "model_type": "cnn",
+    "seed": 539,
+    "checkpoint": "models/final/cnn/seed_539/best_checkpoint.pt",
+    "threshold": 0.55
+  },
+  "tokens": [
+    "congratulations",
+    "you",
+    "have",
+    "won",
+    "a",
+    "free",
+    "prize",
+    "call",
+    "now"
+  ],
+  "token_ids": [
+    933,
+    3,
+    19,
+    169,
+    5,
+    56,
+    176,
+    21,
+    24
+  ],
+  "shapes": {
+    "ids": [
+      1,
+      128
+    ],
+    "embedding": [
+      1,
+      128,
+      64
+    ],
+    "conv_relu": [
+      1,
+      64,
+      128
+    ],
+    "masked_max_pool": [
+      1,
+      64
+    ],
+    "logit": [
+      1,
+      1
+    ]
+  },
+  "logit": 4.944117546081543,
+  "spam_probability": 0.9929251670837402,
+  "label": "spam",
+  "retrieval": {
+    "status": "ok",
+    "normalized_query": "congratulations! you have won a free prize. call now.",
+    "candidate_count": 20,
+    "lexical_top3": [
+      {
+        "row_id": "66efef4e451899e9a2b2ed31fd9ff8b886c28f97c065e85bc2ebfe757288a1df",
+        "label": "spam",
+        "text": "congratulations you've won. you're a winner in our august \u00a31000 prize draw. call 09066660100 now. prize code 2309.",
+        "lexical_score": 0.36348381048413525
+      },
+      {
+        "row_id": "cf786cc45c0052f8a3b11b363e77bd7d8808f392c895af2fc79b6f58fdc8512d",
+        "label": "ham",
+        "text": "u can call now...",
+        "lexical_score": 0.29994390892775413
+      },
+      {
+        "row_id": "bec1c2412a5d2e533b32bd3e52d369cd84ab3c70b6c9350fca83e7e527e729dc",
+        "label": "spam",
+        "text": "you have won a guaranteed \u00a31000 cash or a \u00a32000 prize.to claim yr prize call our customer service representative on",
+        "lexical_score": 0.294094468531101
+      }
+    ],
+    "reranked_top3": [
+      {
+        "row_id": "66efef4e451899e9a2b2ed31fd9ff8b886c28f97c065e85bc2ebfe757288a1df",
+        "label": "spam",
+        "text": "congratulations you've won. you're a winner in our august \u00a31000 prize draw. call 09066660100 now. prize code 2309.",
+        "lexical_score": 0.36348381048413525,
+        "semantic_score": 0.7363293766975403
+      },
+      {
+        "row_id": "5f39f2b27c722b5cec5fed726b9b25aebf61cc14ed7d9fa0fa62757db8fb5ba8",
+        "label": "spam",
+        "text": "you have won ?1,000 cash or a ?2,000 prize! to claim, call09050000327",
+        "lexical_score": 0.22827016232706837,
+        "semantic_score": 0.6990526914596558
+      },
+      {
+        "row_id": "9fbc084c8274fd08d5a206f6b6440f8460d643c028b47754c41282ec9a07d4a8",
+        "label": "spam",
+        "text": "you have won ?1,000 cash or a ?2,000 prize! to claim, call09050000327. t&c: rstm, sw7 3ss. 150ppm",
+        "lexical_score": 0.1794142659000169,
+        "semantic_score": 0.670179545879364
+      }
+    ],
+    "provenance": {
+      "index_manifest_sha256": "b86e17c1346c3fd9ac5ac744abfb89f28ed08f219734c68da841e117c0c0357a",
+      "reference_partition": "train",
+      "encoder_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "latency": {
+      "total_seconds": 6.1270252000540495,
+      "encoder_load_seconds": 6.109865499893203,
+      "scope": "lexical lookup + query encoding + rerank; index load excluded"
+    }
+  }
+}

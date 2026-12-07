@@ -4,6 +4,8 @@
 
 This local prototype classifies an SMS as ham/spam and independently retrieves similar training messages. The completed implementation includes six trained neural checkpoints, a lexical reference model, a frozen MiniLM reranker, cached retrieval index, actual development/held-out results, a browser/CLI demo, and an executed notebook.
 
+**Team presentation:** [editable three-slide PowerPoint with speaker notes](presentation/ECE539_G22_Team_Presentation.pptx), [PDF](presentation/ECE539_G22_Team_Presentation.pdf), and [the actual synthetic-input trace shown on slide 2](presentation/input_trace.json).
+
 ## Run the saved system
 
 Use Python 3.11 from the repository root. Installation downloads packages; the model command downloads about 91 MB of public encoder weights. No API key is needed.
